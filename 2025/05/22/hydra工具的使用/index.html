@@ -288,7 +288,7 @@
                 <h2 id="常用参数："><a href="#常用参数：" class="headerlink" title="常用参数："></a>常用参数：</h2><p>hydra -l welcome  -P bbb -t 4 -vV -e ns 192.168.212.109 ssh：<br>	-l：指定用户 小写的L<br>	-L：指定用户字典<br>	-P: 指定密码字典<br>	-I: 参数：强制 Hydra 不使用之前保存的会话文件，从头开始爆破。大写的i<br>	-t: 指定 Hydra 在目标服务上同时执行的并发任务数量，默认为4<br>	-V：详细信息<br>	hydra -l ftpuser -P &#x2F;usr&#x2F;share&#x2F;wordlists&#x2F;rockyou.txt -t 4 <a href="ftp://192.168.226.98/">ftp://192.168.226.98</a><br>	hydra -l welcome  -P &#x2F;usr&#x2F;share&#x2F;wordlists&#x2F;rockyou.txt -t 4 -V -I ssh:&#x2F;&#x2F;192.168.212.109</p>
 <p>hydra -l a7  -P &#x2F;usr&#x2F;share&#x2F;wordlists&#x2F;rockyou.txt -t 4 -V -I ssh:&#x2F;&#x2F;192.168.226.70</p>
 <p>hydra -l a7  -P &#x2F;usr&#x2F;share&#x2F;wordlists&#x2F;rockyou.txt -t 4 -V -I ssh:&#x2F;&#x2F;192.168.226.70 -e nsr<br>-e nsr: 选项里的 nsr 是 hydra 爆破时针对密码的一种扩展尝试策略标识。<br>    e 选项用于指定额外的密码尝试方式。<br>    n 代表尝试空密码；s 代表尝试使用与用户名相同的密码 ；r 代表尝试将用户名反转后的字符串作为密码 。<br>    所以 nsr 就是组合了这三种额外的密码尝试策略，即同时尝试空密码、与用户名相同的密码以及用户名反转后的密码。</p>
-<p>ssh <a href="mailto:&#114;&#x6f;&#111;&#116;&#64;&#49;&#57;&#x32;&#x2e;&#x31;&#x36;&#x38;&#x2e;&#x32;&#x31;&#x35;&#x2e;&#x31;">root@192.168.215.1</a> -p 2222</p>
+<p>ssh <a href="mailto:&#114;&#x6f;&#111;&#x74;&#64;&#49;&#57;&#50;&#x2e;&#49;&#x36;&#56;&#46;&#50;&#x31;&#53;&#46;&#49;">root@192.168.215.1</a> -p 2222</p>
 
                 
               </div>
