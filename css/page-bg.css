@@ -1,0 +1,42 @@
+/*
+ * 页面背景：宽屏时内容卡片两侧的空白区域铺一张虚化的背景图
+ * 背景图由头图虚化生成：source/img/beijingtu/bg-blur.jpg
+ * 通过 _config.fluid.yml 的 custom_css 加载
+ */
+
+:root {
+  --page-bg-scrim: rgba(255, 255, 255, 0.72);
+  --page-bg-image: url("/img/beijingtu/bg-blur.jpg");
+}
+
+/* 暗色模式：压暗，保留一点纹理，不抢正文 */
+[data-user-color-scheme="dark"] {
+  --page-bg-scrim: rgba(9, 11, 15, 0.62);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-user-color-scheme]) {
+    --page-bg-scrim: rgba(9, 11, 15, 0.62);
+  }
+}
+
+html body {
+  background-image: linear-gradient(var(--page-bg-scrim), var(--page-bg-scrim)), var(--page-bg-image);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* 移动端 fixed 背景容易掉帧，改为随页面滚动 */
+@media (max-width: 767px) {
+  html body {
+    background-attachment: scroll;
+  }
+}
+
+@media print {
+  html body {
+    background-image: none;
+  }
+}
