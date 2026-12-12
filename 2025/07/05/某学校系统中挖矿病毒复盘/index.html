@@ -1,0 +1,780 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="https://kcide.asia/PicGo/20250521164813069.jpg">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="XCDH">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="一. 背景介绍  123完全仿真了某学校长期未运营维护的程序，被黑客发现了漏洞，但好在学校有全流量设备，抓取到了过程中的流量包，需要你进行上机以及结合流量分析，排查攻击者利用的漏洞以及上传利用成功的木马，以及清除掉攻击者上传的挖矿程序以及后门程序，挖矿环境完全还原了真实环境，但不会出网，比较有意义，清除做了check操作，你只需要按照相关题目引导进行清除，在指定目录下查看flag提交即可，流量包在">
+<meta property="og:type" content="article">
+<meta property="og:title" content="某学校系统中挖矿病毒复盘">
+<meta property="og:url" content="http://example.com/2025/07/05/%E6%9F%90%E5%AD%A6%E6%A0%A1%E7%B3%BB%E7%BB%9F%E4%B8%AD%E6%8C%96%E7%9F%BF%E7%97%85%E6%AF%92%E5%A4%8D%E7%9B%98/index.html">
+<meta property="og:site_name" content="XCDH">
+<meta property="og:description" content="一. 背景介绍  123完全仿真了某学校长期未运营维护的程序，被黑客发现了漏洞，但好在学校有全流量设备，抓取到了过程中的流量包，需要你进行上机以及结合流量分析，排查攻击者利用的漏洞以及上传利用成功的木马，以及清除掉攻击者上传的挖矿程序以及后门程序，挖矿环境完全还原了真实环境，但不会出网，比较有意义，清除做了check操作，你只需要按照相关题目引导进行清除，在指定目录下查看flag提交即可，流量包在">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://example.com/img/Snipaste_2025-07-05_09-31-11.png">
+<meta property="og:image" content="http://example.com/img/Snipaste_2025-07-05_09-32-42.png">
+<meta property="og:image" content="http://example.com/img/Snipaste_2025-07-05_09-26-26.png">
+<meta property="og:image" content="http://example.com/img/Snipaste_2025-07-05_09-36-01.png">
+<meta property="og:image" content="http://example.com/img/Snipaste_2025-07-05_09-47-06.png">
+<meta property="og:image" content="http://example.com/img/Snipaste_2025-07-05_09-56-06.png">
+<meta property="og:image" content="http://example.com/img/Snipaste_2025-07-05_10-04-12.png">
+<meta property="og:image" content="http://example.com/img/Snipaste_2025-07-05_10-29-14.png">
+<meta property="og:image" content="http://example.com/img/Snipaste_2025-07-05_10-34-40.png">
+<meta property="og:image" content="http://example.com/img/Snipaste_2025-07-05_10-15-39.png">
+<meta property="og:image" content="http://example.com/img/Snipaste_2025-07-05_10-18-04.png">
+<meta property="og:image" content="http://example.com/img/Snipaste_2025-07-05_11-26-04.png">
+<meta property="og:image" content="http://example.com/img/Snipaste_2025-07-05_12-06-10.png">
+<meta property="article:published_time" content="2025-07-04T16:14:58.000Z">
+<meta property="article:modified_time" content="2026-12-01T12:48:16.986Z">
+<meta property="article:author" content="John Doe">
+<meta property="article:tag" content="复盘">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="http://example.com/img/Snipaste_2025-07-05_09-31-11.png">
+  
+  
+  
+  <title>某学校系统中挖矿病毒复盘 - XCDH</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/css/code-window.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 100vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>XCDH</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/beijingtu/3b619ed988f4493bada3aee66bbacae2.jpeg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="某学校系统中挖矿病毒复盘"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2025-07-05 00:14" pubdate>
+          2025年7月5日 凌晨
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          2.5k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          21 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+        <div class="scroll-down-bar">
+          <i class="iconfont icon-arrowdown"></i>
+        </div>
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">某学校系统中挖矿病毒复盘</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>一. 背景介绍 </p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash">完全仿真了某学校长期未运营维护的程序，被黑客发现了漏洞，但好在学校有全流量设备，抓取到了过程中的流量包，需要你进行上机以及结合流量分析，排查攻击者利用的漏洞以及上传利用成功的木马，以及清除掉攻击者上传的挖矿程序以及后门程序，挖矿环境完全还原了真实环境，但不会出网，比较有意义，清除做了check操作，你只需要按照相关题目引导进行清除，在指定目录下查看flag提交即可，流量包在远程登录成功后/hacker2025.pcap(玄机直接以附件形式下载) <br>链接: https://pan.baidu.com/s/1csa2_5L0w1zj8HmwNplSrg?<span class="hljs-built_in">pwd</span>=74hq 提取码: 74hq <br>流量中被攻击机IP：192.168.37.11 SSH远程端口：2222 账号密码：root/edusec123<br></code></pre></td></tr></table></figure>
+
+<p>登录进来以后看到流量包，然后可以看到，CPU满载了，这就是挖矿的一大特征，因挖矿需要算力，需要消耗GPU或CPU资源，注意（Linux 里面没有GPU 所以只能去消耗CPU）</p>
+<p><img src="/../img/Snipaste_2025-07-05_09-31-11.png" srcset="/img/loading.gif" lazyload></p>
+<h3 id="步骤-1-使用工具分析共有多少IP存在扫描web特征，提交其数量"><a href="#步骤-1-使用工具分析共有多少IP存在扫描web特征，提交其数量" class="headerlink" title="步骤#1 使用工具分析共有多少IP存在扫描web特征，提交其数量"></a>步骤#1 使用工具分析共有多少IP存在扫描web特征，提交其数量</h3><p>短时间内大量访问不存在的文件属于扫描特征，但是由于实战中每个站点”<strong>文件不存在</strong>“返回状态码不一致，可能是404、403、500、502、405等情况，那么我们可以自行测试</p>
+<p><img src="/../img/Snipaste_2025-07-05_09-32-42.png" srcset="/img/loading.gif" lazyload></p>
+<p>发现是Tomcat的返回的是 404状态码，使用<strong>wireshark</strong>打开，在 上方统计-&gt;ipv4-&gt;all address，输出过滤条件：</p>
+<figure class="highlight abnf"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs abnf">http.response.code<span class="hljs-operator">=</span><span class="hljs-operator">=</span><span class="hljs-number">404</span><br></code></pre></td></tr></table></figure>
+
+<p><img src="/../img/Snipaste_2025-07-05_09-26-26.png" srcset="/img/loading.gif" lazyload></p>
+<p>或者是使用zui工具，进行分析：</p>
+<p><img src="/../img/Snipaste_2025-07-05_09-36-01.png" srcset="/img/loading.gif" lazyload></p>
+<p>通过扫描次数看，实际上排除极个别少量的次数以及被攻击机本机的IP，是可以看到有29个IP进行了扫描</p>
+<p>flag{29}</p>
+<h3 id="步骤-2-在2025-6-22日17点03分27秒，192-168-37-10，55689端口进行访问的url路径以flag方式进行提交-应急三要素缩小范围"><a href="#步骤-2-在2025-6-22日17点03分27秒，192-168-37-10，55689端口进行访问的url路径以flag方式进行提交-应急三要素缩小范围" class="headerlink" title="步骤#2  在2025.6.22日17点03分27秒，192.168.37.10，55689端口进行访问的url路径以flag方式进行提交(应急三要素缩小范围)"></a>步骤#2  在2025.6.22日17点03分27秒，192.168.37.10，55689端口进行访问的url路径以flag方式进行提交(应急三要素缩小范围)</h3><figure class="highlight armasm"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs armasm">内网使用NAT或者固定内网分配的<span class="hljs-built_in">IP</span>，但是最终出网用的是固定的IPV4+动态分配的端口<br>有具体时间，也就是我们有了以上：IPV4地址+端口+具体时间，就可以将攻击者缩小到一定范围内，就可以把流量进行缩小<br></code></pre></td></tr></table></figure>
+
+<figure class="highlight abnf"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs abnf">frame.time &gt;<span class="hljs-operator">=</span> <span class="hljs-string">&quot;Jun 22, 2025 17:03:27&quot;</span> and <br>frame.time &lt;<span class="hljs-operator">=</span> <span class="hljs-string">&quot;Jun 22, 2025 17:03:28&quot;</span> and <br>(ip.src <span class="hljs-operator">=</span><span class="hljs-operator">=</span> <span class="hljs-number">192.168</span>.<span class="hljs-number">37.10</span> or ip.dst <span class="hljs-operator">=</span><span class="hljs-operator">=</span> <span class="hljs-number">192.168</span>.<span class="hljs-number">37.10</span>) and <br>(tcp.srcport <span class="hljs-operator">=</span><span class="hljs-operator">=</span> <span class="hljs-number">55689</span> or tcp.dstport <span class="hljs-operator">=</span><span class="hljs-operator">=</span> <span class="hljs-number">55689</span>)<br></code></pre></td></tr></table></figure>
+
+<p><img src="/../img/Snipaste_2025-07-05_09-47-06.png" srcset="/img/loading.gif" lazyload></p>
+<p>flag{&#x2F;uploads&#x2F;06853c4f-8b05-4949-90ae-9adc49f27a94.jsp}</p>
+<h3 id="步骤-3-提交存在使用NMAP扫描特征的IP"><a href="#步骤-3-提交存在使用NMAP扫描特征的IP" class="headerlink" title="步骤#3  提交存在使用NMAP扫描特征的IP"></a>步骤#3  提交存在使用NMAP扫描特征的IP</h3><figure class="highlight livecodeserver"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs livecodeserver"><span class="hljs-keyword">http</span> <span class="hljs-keyword">contains</span> <span class="hljs-string">&quot;nmap&quot;</span><br></code></pre></td></tr></table></figure>
+
+<h3 id="表达式解析"><a href="#表达式解析" class="headerlink" title="表达式解析"></a><strong>表达式解析</strong></h3><ul>
+<li>表达式解析http：限定过滤范围为 HTTP 协议的数据包（包括请求和响应）。</li>
+<li>contains “nmap”：检查 HTTP 消息的任意部分（如 URL、请求头、请求体、响应内容等）是否包含子字符串 “nmap”。<ul>
+<li>该匹配不区分大小写，例如 “Nmap”、”nMap” 也会被匹配。</li>
+<li>只要数据包中有一处包含 “nmap”，即满足条件。</li>
+</ul>
+</li>
+</ul>
+<p><img src="/../img/Snipaste_2025-07-05_09-56-06.png" srcset="/img/loading.gif" lazyload></p>
+<pre><code class="hljs">	假如对方没有扫描HTTP协议，只进行了端口扫描？那么在nmap中使用TCP SYN扫描的情况下，可以进行筛选：
+</code></pre>
+<figure class="highlight abnf"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs abnf">tcp.flags.syn <span class="hljs-operator">=</span><span class="hljs-operator">=</span> <span class="hljs-number">1</span> and tcp.window_size <span class="hljs-operator">=</span><span class="hljs-operator">=</span> <span class="hljs-number">1024</span> and tcp.len <span class="hljs-operator">=</span><span class="hljs-operator">=</span> <span class="hljs-number">0</span> and ip.frag_offset <span class="hljs-operator">=</span><span class="hljs-operator">=</span> <span class="hljs-number">0</span><br></code></pre></td></tr></table></figure>
+
+<figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs stylus">各条件含义<br>tcp<span class="hljs-selector-class">.flags</span><span class="hljs-selector-class">.syn</span> == <span class="hljs-number">1</span><br>匹配 TCP SYN 标志位为 <span class="hljs-number">1</span> 的数据包（即 TCP 连接的第一个握手包）。<br>正常 TCP 连接流程：客户端发送 SYN → 服务器返回 SYN+ACK → 客户端发送 ACK。<br>tcp<span class="hljs-selector-class">.window_size</span> == <span class="hljs-number">1024</span><br>匹配窗口大小为 <span class="hljs-number">1024</span> 字节的数据包。窗口大小是 TCP 流量控制的参数，某些扫描工具（如 Nmap）默认使用特定值（如 <span class="hljs-number">1024</span>、<span class="hljs-number">5840</span>）。<br>tcp<span class="hljs-selector-class">.len</span> == <span class="hljs-number">0</span><br>匹配 TCP 负载长度为 <span class="hljs-number">0</span> 的数据包。纯 SYN 包不携带数据，因此负载长度为 <span class="hljs-number">0</span>。<br>ip<span class="hljs-selector-class">.frag_offset</span> == <span class="hljs-number">0</span><br>匹配 IP 分片偏移量为 <span class="hljs-number">0</span> 的数据包，即非分片的 IP 数据包。扫描工具通常不会对 SYN 包进行分片<br></code></pre></td></tr></table></figure>
+
+<p>  默认情况下大部分版本的nmap窗口大小为 <strong>1024</strong>，当然也有其它版本的扫描可能为： <strong>2048</strong>, <strong>3072</strong>, <strong>4096</strong></p>
+<h6 id=""><a href="#" class="headerlink" title=""></a><img src="/../img/Snipaste_2025-07-05_10-04-12.png" srcset="/img/loading.gif" lazyload></h6><p>还需要注意UDP扫描：</p>
+<figure class="highlight abnf"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs abnf">(udp.length <span class="hljs-operator">=</span><span class="hljs-operator">=</span> <span class="hljs-number">8</span> and ip.frag_offset <span class="hljs-operator">=</span><span class="hljs-operator">=</span> <span class="hljs-number">0</span>) or (icmp.type <span class="hljs-operator">=</span><span class="hljs-operator">=</span> <span class="hljs-number">3</span> and icmp.code <span class="hljs-operator">=</span><span class="hljs-operator">=</span> <span class="hljs-number">3</span>)<br></code></pre></td></tr></table></figure>
+
+<figure class="highlight abnf"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs abnf">udp.length <span class="hljs-operator">=</span><span class="hljs-operator">=</span> <span class="hljs-number">8</span><br>UDP 头部固定为 <span class="hljs-number">8</span> 字节。当udp.length <span class="hljs-operator">=</span><span class="hljs-operator">=</span> <span class="hljs-number">8</span>时，表示 UDP 包不包含任何数据载荷（纯 UDP 头部）。常见于：<br>	Nmap 的 UDP 扫描（-sU选项）：发送空 UDP 包探测目标端口。<br>	端口发现工具（如 hping3）发送的试探性包。<br>ip.frag_offset <span class="hljs-operator">=</span><span class="hljs-operator">=</span> <span class="hljs-number">0</span><br>	排除 IP 分片的 UDP 包，确保只捕获完整的 UDP 包。<br>icmp.type <span class="hljs-operator">=</span><span class="hljs-operator">=</span> <span class="hljs-number">3</span><br>	ICMP 类型 <span class="hljs-number">3</span> 表示 “目的不可达”（Destination Unreachable）。<br>icmp.code <span class="hljs-operator">=</span><span class="hljs-operator">=</span> <span class="hljs-number">3</span><br>	ICMP 代码 <span class="hljs-number">3</span> 表示 “端口不可达”（Port Unreachable）。当目标主机收到发往不存在或关闭的 UDP 端口的数据包时，会返回此类型的 ICMP 消息。<br></code></pre></td></tr></table></figure>
+
+<p> 这里没有结果的原因是因为，扫描可能使用的<strong>nmap -sV</strong> 参数，sV默认使用的SYN进行半连接扫描</p>
+<p>flag{192.168.37.4}</p>
+<h3 id="步骤-4-审计流量并结合web站点，攻击者通过什么漏洞进行控制主机，提交漏洞文件名接口"><a href="#步骤-4-审计流量并结合web站点，攻击者通过什么漏洞进行控制主机，提交漏洞文件名接口" class="headerlink" title="步骤#4  审计流量并结合web站点，攻击者通过什么漏洞进行控制主机，提交漏洞文件名接口"></a>步骤#4  审计流量并结合web站点，攻击者通过什么漏洞进行控制主机，提交漏洞文件名接口</h3><p>结合前面的分析，这很可能是上传了 Webshell （Tomcat中间件 加 前面已知的有上传文件的接口）</p>
+<p>使用zui进行查寻</p>
+<figure class="highlight applescript"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs applescript"><span class="hljs-built_in">count</span>() <span class="hljs-keyword">by</span> http,status_code,<span class="hljs-built_in">id</span>.orig_h,uri | status_code==<span class="hljs-number">200</span> uri | sort -r <span class="hljs-built_in">count</span><br></code></pre></td></tr></table></figure>
+
+<p><img src="/../img/Snipaste_2025-07-05_10-29-14.png" srcset="/img/loading.gif" lazyload></p>
+<p>发现IP地址为192.168.37.10的机器访问文件上传最多，并且上传成功了，使用Wireshark进行抓取成功的包</p>
+<figure class="highlight abnf"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs abnf">ip.src<span class="hljs-operator">=</span><span class="hljs-operator">=</span><span class="hljs-number">192.168</span>.<span class="hljs-number">37.10</span> and http contains <span class="hljs-string">&quot;/servlet/user/profile?uploadSuccess=true&quot;</span><br></code></pre></td></tr></table></figure>
+
+<p><img src="/../img/Snipaste_2025-07-05_10-34-40.png" srcset="/img/loading.gif" lazyload></p>
+<p>发现上传了一个 shell.jsp 的 webshell</p>
+<p>flag{uploadAvatar}</p>
+<h3 id="步骤-5-审计流量并结合web站点，攻击者通过哪个用户名利用的漏洞，提交其注册用户名"><a href="#步骤-5-审计流量并结合web站点，攻击者通过哪个用户名利用的漏洞，提交其注册用户名" class="headerlink" title="步骤#5  审计流量并结合web站点，攻击者通过哪个用户名利用的漏洞，提交其注册用户名"></a>步骤#5  审计流量并结合web站点，攻击者通过哪个用户名利用的漏洞，提交其注册用户名</h3><p>通过抓包，联合Wireshark找到了Web站点的密码：</p>
+<figure class="highlight livecodeserver"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs livecodeserver"><span class="hljs-keyword">http</span>.request.method==POST <span class="hljs-keyword">and</span> <span class="hljs-keyword">http</span> <span class="hljs-keyword">contains</span> <span class="hljs-string">&quot;username=&quot;</span><br></code></pre></td></tr></table></figure>
+
+<p><img src="/../img/Snipaste_2025-07-05_10-15-39.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-07-05_10-18-04.png" srcset="/img/loading.gif" lazyload></p>
+<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs ini"><span class="hljs-attr">username</span>=wangyunqing&amp;password=wangyunqing123<br></code></pre></td></tr></table></figure>
+
+<p>flag{wangyunqing}</p>
+<h3 id="步骤-6-审计流量并结合漏洞，提交攻击者控制成功木马文件名"><a href="#步骤-6-审计流量并结合漏洞，提交攻击者控制成功木马文件名" class="headerlink" title="步骤#6  审计流量并结合漏洞，提交攻击者控制成功木马文件名"></a>步骤#6  审计流量并结合漏洞，提交攻击者控制成功木马文件名</h3><p>结合步骤4 在进行分析</p>
+<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs ini"><span class="hljs-attr">ip.addr</span>==<span class="hljs-number">192.168</span>.<span class="hljs-number">37.10</span>&amp;&amp;http.request.uri==<span class="hljs-string">&quot;/uploads/70b86b64-ce15-46bf-8095-4764809e2ee5.jsp&quot;</span><br></code></pre></td></tr></table></figure>
+
+<p>使用希潭工作室的工具的POST的包进行解密,发现该文件是木马文件</p>
+<p><img src="/../img/Snipaste_2025-07-05_11-26-04.png" srcset="/img/loading.gif" lazyload></p>
+<p>flag{70b86b64-ce15-46bf-8095-4764809e2ee5.jsp}</p>
+<h3 id="步骤-7-审计流量并清除掉攻击者上传的木马，清除成功后在-var-flag-1-flag中查看flag并提交"><a href="#步骤-7-审计流量并清除掉攻击者上传的木马，清除成功后在-var-flag-1-flag中查看flag并提交" class="headerlink" title="步骤#7 审计流量并清除掉攻击者上传的木马，清除成功后在&#x2F;var&#x2F;flag&#x2F;1&#x2F;flag中查看flag并提交"></a>步骤#7 审计流量并清除掉攻击者上传的木马，清除成功后在&#x2F;var&#x2F;flag&#x2F;1&#x2F;flag中查看flag并提交</h3><p>这里作者做了一个<strong>check</strong>操作，就是检测我们是否清除了木马，因为以往我们只能被动去做题，没有<strong>check</strong>有很大局限性，比如增删改操作，所以当我们做了<strong>清除操作</strong>后，flag会在主机指定文件生成</p>
+<figure class="highlight sqf"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs sqf"><span class="hljs-built_in">find</span> / -<span class="hljs-built_in">name</span> *<span class="hljs-number">4764809</span>e2ee5.jsp  <br><span class="hljs-comment">// 这里发现上传成功我访问的文件名和实际上传的在服务器储存的文件名有差距，所以模糊搜索</span><br></code></pre></td></tr></table></figure>
+
+<p> 直接进行rm -rf删除即可</p>
+<figure class="highlight apache"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs apache"><span class="hljs-attribute">rm</span> -rf /var/lib/tomcat9/webapps/ROOT/uploads/<span class="hljs-number">70</span>b86b64-<span class="hljs-number">002</span>dce15-<span class="hljs-number">002</span>d46bf-<span class="hljs-number">002</span>d8095-<span class="hljs-number">002</span>d4764809e2ee5.jsp<br></code></pre></td></tr></table></figure>
+
+<p> 然后查看&#x2F;<strong>var&#x2F;flag&#x2F;1&#x2F;flag</strong>文件进行提交即可</p>
+<p>flag{1979c46c2af37dc62a4b05881e816995}</p>
+<h3 id="步骤-8-黑客拿到主机权限后，上传了挖矿木马，需要你提交矿池地址"><a href="#步骤-8-黑客拿到主机权限后，上传了挖矿木马，需要你提交矿池地址" class="headerlink" title="步骤#8 黑客拿到主机权限后，上传了挖矿木马，需要你提交矿池地址"></a>步骤#8 黑客拿到主机权限后，上传了挖矿木马，需要你提交矿池地址</h3><p>top 和 ps -ef查看cpu 及 后台进程 可以看到有一个&#x2F;<strong>tmp&#x2F;miner.jar</strong>在运行的</p>
+<p>反编译：</p>
+<p><img src="/../img/Snipaste_2025-07-05_12-06-10.png" srcset="/img/loading.gif" lazyload></p>
+<p>flag{pool.minexmr.com:4444}</p>
+<h3 id="步骤-9-清除掉主机上的挖矿木马，完成后在-var-flag-2-flag文件中查看flag并提交"><a href="#步骤-9-清除掉主机上的挖矿木马，完成后在-var-flag-2-flag文件中查看flag并提交" class="headerlink" title="步骤#9 清除掉主机上的挖矿木马，完成后在&#x2F;var&#x2F;flag&#x2F;2&#x2F;flag文件中查看flag并提交"></a>步骤#9 清除掉主机上的挖矿木马，完成后在&#x2F;var&#x2F;flag&#x2F;2&#x2F;flag文件中查看flag并提交</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">rm</span> -rf /tmp/miner.jar<br></code></pre></td></tr></table></figure>
+
+<p> 确实删除了，但是CPU还在消耗，说明后台程序还在运行，我们需要kill掉这个进程</p>
+<p> 删除文件且杀掉进程成功，CPU消耗下来了，查看&#x2F;var&#x2F;flag&#x2F;2&#x2F;flag</p>
+<figure class="highlight apache"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><code class="hljs apache"><span class="hljs-attribute">root</span>@<span class="hljs-number">1818</span>c9e077a4:/var# ps -ef<br><span class="hljs-attribute">UID</span>          PID    PPID  C STIME TTY          TIME CMD<br><span class="hljs-attribute">root</span>           <span class="hljs-number">1</span>       <span class="hljs-number">0</span>  <span class="hljs-number">0</span> <span class="hljs-number">03</span>:<span class="hljs-number">47</span> ?        <span class="hljs-number">00</span>:<span class="hljs-number">00</span>:<span class="hljs-number">00</span> /bin/sh -c chmod +x /start.sh &amp;&amp; /start.sh<br><span class="hljs-attribute">root</span>           <span class="hljs-number">8</span>       <span class="hljs-number">1</span>  <span class="hljs-number">0</span> <span class="hljs-number">03</span>:<span class="hljs-number">47</span> ?        <span class="hljs-number">00</span>:<span class="hljs-number">00</span>:<span class="hljs-number">00</span> /bin/bash /start.sh<br><span class="hljs-attribute">root</span>          <span class="hljs-number">14</span>       <span class="hljs-number">1</span>  <span class="hljs-number">0</span> <span class="hljs-number">03</span>:<span class="hljs-number">47</span> ?        <span class="hljs-number">00</span>:<span class="hljs-number">00</span>:<span class="hljs-number">00</span> /usr/sbin/cron<br><span class="hljs-attribute">mysql</span>        <span class="hljs-number">224</span>       <span class="hljs-number">1</span>  <span class="hljs-number">0</span> <span class="hljs-number">03</span>:<span class="hljs-number">47</span> ?        <span class="hljs-number">00</span>:<span class="hljs-number">00</span>:<span class="hljs-number">00</span> /bin/sh /usr/bin/mysqld_safe<br><span class="hljs-attribute">mysql</span>        <span class="hljs-number">375</span>     <span class="hljs-number">224</span>  <span class="hljs-number">0</span> <span class="hljs-number">03</span>:<span class="hljs-number">48</span> ?        <span class="hljs-number">00</span>:<span class="hljs-number">00</span>:<span class="hljs-number">01</span> /usr/sbin/mysqld --basedir=/usr --datadir=/var<br><span class="hljs-attribute">root</span>         <span class="hljs-number">427</span>       <span class="hljs-number">1</span> <span class="hljs-number">99</span> <span class="hljs-number">03</span>:<span class="hljs-number">48</span> ?        <span class="hljs-number">00</span>:<span class="hljs-number">05</span>:<span class="hljs-number">32</span> java -jar /tmp/miner.jar<br><span class="hljs-attribute">root</span>         <span class="hljs-number">682</span>       <span class="hljs-number">1</span>  <span class="hljs-number">0</span> <span class="hljs-number">03</span>:<span class="hljs-number">48</span> ?        <span class="hljs-number">00</span>:<span class="hljs-number">00</span>:<span class="hljs-number">00</span> sshd: /usr/sbin/sshd<span class="hljs-meta"> [listener] 0 of 10-100 st</span><br><span class="hljs-meta">root         683       8  2 03:48 ?        00:00:05 /usr/bin/java -Djava.util.logging.config.file=</span><br><span class="hljs-meta">root        1669     682  0 03:48 ?        00:00:00 sshd: root@pts/0</span><br><span class="hljs-meta">root        1703    1669  0 03:48 pts/0    00:00:00 -bash</span><br><span class="hljs-meta">root        1809    1669  0 03:48 ?        00:00:00 /usr/lib/openssh/sftp-server</span><br><span class="hljs-meta">root        2736    1669  0 03:49 ?        00:00:00 /usr/lib/openssh/sftp-server</span><br><span class="hljs-meta">root        2757    1669  0 03:49 ?        00:00:00 /usr/lib/openssh/sftp-server</span><br><span class="hljs-meta">root        2765    1669  0 03:49 ?        00:00:00 /usr/lib/openssh/sftp-server</span><br><span class="hljs-meta">root        2767    1669  0 03:49 ?        00:00:00 /usr/lib/openssh/sftp-server</span><br><span class="hljs-meta">root        5505    1703  0 03:51 pts/0    00:00:00 ps -ef</span><br><span class="hljs-meta">root@1818c9e077a4:/var# cd /tmp/         </span><br><span class="hljs-meta">root@1818c9e077a4:/tmp# ls</span><br><span class="hljs-meta">hsperfdata_root  miner.jar  school_system.sql  tmp.qbWLlGgU3V</span><br><span class="hljs-meta">root@1818c9e077a4:/tmp# rm miner.jar </span><br><span class="hljs-meta">root@1818c9e077a4:/tmp# kill -9 427</span><br></code></pre></td></tr></table></figure>
+
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">cat</span> /var/flag/2/flag<br></code></pre></td></tr></table></figure>
+
+<p>flag{da236fe0cda81bfc03d022799589110e}</p>
+<h3 id="步骤-10-黑客做了后门，即使你清除以后，仍然会定时更新挖矿程序并运行，你找到这个程序，提交其路径"><a href="#步骤-10-黑客做了后门，即使你清除以后，仍然会定时更新挖矿程序并运行，你找到这个程序，提交其路径" class="headerlink" title="步骤#10  黑客做了后门，即使你清除以后，仍然会定时更新挖矿程序并运行，你找到这个程序，提交其路径"></a>步骤#10  黑客做了后门，即使你清除以后，仍然会定时更新挖矿程序并运行，你找到这个程序，提交其路径</h3><p>一般这种情况，黑客好不容易拿到了主机控制权限，是肯定会做后门的，比如<strong>备份文件</strong>、<strong>计划任务</strong>、<strong>隐藏用户</strong>等，这里我们只针对后门排查，其它的可以参考既往文章进行排查</p>
+<p>查看计划任务：</p>
+<figure class="highlight ebnf"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs ebnf"><span class="hljs-attribute">crontab -l</span>  <br></code></pre></td></tr></table></figure>
+
+<p>  可以看到，在root权限运行了一个<strong>persistence.sh</strong>的脚本，且目录还是.<strong>per</strong>也就是隐藏目录</p>
+<figure class="highlight awk"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs awk">* * * * * <span class="hljs-regexp">/usr/</span>share<span class="hljs-regexp">/.per/</span>persistence.sh  <br>表示每分钟运行一次<br></code></pre></td></tr></table></figure>
+
+<p>审计代码可以看到，还有个备份的隐藏挖矿脚本，在：&#x2F;<strong>usr&#x2F;share&#x2F;.miner&#x2F;miner.jar</strong>，然后PROCESS_NAME&#x3D;”java -jar $DEST_FILE”会运行相关脚本，后面的程序逻辑</p>
+<ol>
+<li>先检测&#x2F;tmp&#x2F;miner.jar是否存在且运行</li>
+<li>如果存在则exit退出</li>
+<li>如果不存在则将备份目录下的miner.jar文件复制到&#x2F;tmp&#x2F;下，然后运行：<strong>nohup java -jar “$DEST_FILE” &gt; &#x2F;dev&#x2F;null 2&gt;&amp;1 &amp;</strong></li>
+</ol>
+<p>  所以最终这个后门程序的路径为：&#x2F;<strong>usr&#x2F;share&#x2F;.per&#x2F;persistence.sh</strong></p>
+<p>flag{&#x2F;usr&#x2F;share&#x2F;.per&#x2F;persistence.sh}</p>
+<h3 id="步骤-11-清除掉后门挖矿程序，在-var-flag-3-flag下查看提交flag"><a href="#步骤-11-清除掉后门挖矿程序，在-var-flag-3-flag下查看提交flag" class="headerlink" title="步骤#11 清除掉后门挖矿程序，在&#x2F;var&#x2F;flag&#x2F;3&#x2F;flag下查看提交flag"></a>步骤#11 清除掉后门挖矿程序，在&#x2F;var&#x2F;flag&#x2F;3&#x2F;flag下查看提交flag</h3><p>清除掉所有挖矿程序，不只是后门，也就是原有的已<strong>被恢复的挖矿程序</strong>以及<strong>进程</strong>和<strong>定时任务</strong>以及<strong>定时任务中的脚本</strong>和<strong>隐藏备份的挖矿脚本</strong></p>
+<figure class="highlight awk"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs awk">crontab -e <span class="hljs-regexp">//</span>编辑计划任务清除掉计划任务  <br>rm <span class="hljs-regexp">/usr/</span>share<span class="hljs-regexp">/.per/</span>persistence.sh <span class="hljs-regexp">//</span>删除掉后门脚本程序  <br>rm <span class="hljs-regexp">/usr/</span>share<span class="hljs-regexp">/.miner/mi</span>ner.jarh <span class="hljs-regexp">//</span>删除备份挖矿程序  <br>rm <span class="hljs-regexp">/tmp/mi</span>ner.jar <span class="hljs-regexp">//</span>删除已恢复的挖矿脚本  <br>kill -<span class="hljs-number">9</span> (PID) <span class="hljs-regexp">//</span>杀掉挖矿进程<br></code></pre></td></tr></table></figure>
+
+<p>flag{27bd067769b51ed71f899c7a6f08af2c}</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%B8%97%E9%80%8F/" class="category-chain-item">渗透</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E5%A4%8D%E7%9B%98/" class="print-no-link">#复盘</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>某学校系统中挖矿病毒复盘</div>
+      <div>http://example.com/2025/07/05/某学校系统中挖矿病毒复盘/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>XCDH</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2025年7月5日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2026/12/01/CTF-Day1/" title="CTF-Day1">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">CTF-Day1</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2025/06/27/%E7%BA%A2%E6%97%A5%E9%9D%B6%E5%9C%BA1%E5%A4%8D%E7%9B%98/" title="红日靶场1复盘">
+                        <span class="hidden-mobile">红日靶场1复盘</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <div class="site-stat"> <span>全站累计约 <b>192.9</b>k 字（≈<b>192,932</b> 字）</span> </div> <div class="site-copyright"> Copyright © 2025-<span id="site-year">2026</span> <b>XCDH</b> Blog </div> <div class="site-powered"> Powered by <a href="https://hexo.io" target="_blank" rel="nofollow noopener">Hexo</a> &amp; <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener">Fluid</a> </div> <div class="site-stat"> <span>本站已安全运行：<b id="site-uptime" data-start="2025-05-21T00:00:00+08:00">--</b></span> </div> <style> .site-stat, .site-copyright, .site-powered { line-height: 1.9; } .site-stat b, .site-copyright b { font-weight: 600; } #site-uptime { font-variant-numeric: tabular-nums; letter-spacing: .02em; } </style> <script> (function () { var yearEl = document.getElementById("site-year"); if (yearEl) { yearEl.textContent = new Date().getFullYear(); } var el = document.getElementById("site-uptime"); if (!el) { return; } var start = new Date(el.getAttribute("data-start")).getTime(); function pad(n) { return n < 10 ? "0" + n : "" + n; } function tick() { var t = Date.now() - start; if (t < 0) { t = 0; } var d = Math.floor(t / 86400000); var h = Math.floor((t % 86400000) / 3600000); var m = Math.floor((t % 3600000) / 60000); var s = Math.floor((t % 60000) / 1000); el.textContent = d + "天" + pad(h) + "小时" + pad(m) + "分" + pad(s) + "秒"; } tick(); setInterval(tick, 1000); })(); </script> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

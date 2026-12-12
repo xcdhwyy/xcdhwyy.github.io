@@ -27,7 +27,7 @@
 <meta property="og:description" content="基础命令：通过mount bind将空目录挂载到进程在 &#x2F;proc中的虚拟目录（如&#x2F;proc&#x2F;PID），遮蔽真实进程信息。 &#x2F;&#x2F;必须拥有 root 权限隐藏进程： 121.mkdir -p spoof&#x2F;fd2.sudo mount -o bind spoof &#x2F;proc&#x2F;1196 (1196:PID)  清除隐藏，显示出来： 13.sudo umount &#x2F;proc&#x2F;1196;">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2025-05-24T06:10:59.000Z">
-<meta property="article:modified_time" content="2025-05-26T11:39:13.581Z">
+<meta property="article:modified_time" content="2026-12-01T12:48:06.795Z">
 <meta property="article:author" content="John Doe">
 <meta property="article:tag" content="Linux">
 <meta property="article:tag" content="红队">
@@ -67,6 +67,10 @@
     <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
   
 
+
+
+  
+<link rel="stylesheet" href="/css/code-window.css">
 
 
 
@@ -195,7 +199,7 @@
   
 
 <div id="banner" class="banner" parallax=true
-     style="background: url('https://kcide.asia/PicGo/20250521153237608.jpeg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/beijingtu/3b619ed988f4493bada3aee66bbacae2.jpeg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
@@ -367,6 +371,27 @@
             <hr/>
             <div>
               <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/Linux/" class="category-chain-item">Linux</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
   
   
     <div class="post-meta">
@@ -545,7 +570,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>XCDH</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <div class="site-stat"> <span>全站累计约 <b>192.9</b>k 字（≈<b>192,932</b> 字）</span> </div> <div class="site-copyright"> Copyright © 2025-<span id="site-year">2026</span> <b>XCDH</b> Blog </div> <div class="site-powered"> Powered by <a href="https://hexo.io" target="_blank" rel="nofollow noopener">Hexo</a> &amp; <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener">Fluid</a> </div> <div class="site-stat"> <span>本站已安全运行：<b id="site-uptime" data-start="2025-05-21T00:00:00+08:00">--</b></span> </div> <style> .site-stat, .site-copyright, .site-powered { line-height: 1.9; } .site-stat b, .site-copyright b { font-weight: 600; } #site-uptime { font-variant-numeric: tabular-nums; letter-spacing: .02em; } </style> <script> (function () { var yearEl = document.getElementById("site-year"); if (yearEl) { yearEl.textContent = new Date().getFullYear(); } var el = document.getElementById("site-uptime"); if (!el) { return; } var start = new Date(el.getAttribute("data-start")).getTime(); function pad(n) { return n < 10 ? "0" + n : "" + n; } function tick() { var t = Date.now() - start; if (t < 0) { t = 0; } var d = Math.floor(t / 86400000); var h = Math.floor((t % 86400000) / 3600000); var m = Math.floor((t % 3600000) / 60000); var s = Math.floor((t % 60000) / 1000); el.textContent = d + "天" + pad(h) + "小时" + pad(m) + "分" + pad(s) + "秒"; } tick(); setInterval(tick, 1000); })(); </script> 
     </div>
   
   

@@ -31,7 +31,7 @@
 <meta property="og:image" content="http://example.com/img/Snipaste_2025-05-29_17-18-59.png">
 <meta property="og:image" content="http://example.com/img/Snipaste_2025-05-29_17-24-25.png">
 <meta property="article:published_time" content="2025-05-29T02:22:54.000Z">
-<meta property="article:modified_time" content="2025-06-01T13:29:58.191Z">
+<meta property="article:modified_time" content="2026-12-01T12:48:06.805Z">
 <meta property="article:author" content="John Doe">
 <meta property="article:tag" content="笔记">
 <meta property="article:tag" content="云服务篇">
@@ -72,6 +72,10 @@
     <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
   
 
+
+
+  
+<link rel="stylesheet" href="/css/code-window.css">
 
 
 
@@ -200,7 +204,7 @@
   
 
 <div id="banner" class="banner" parallax=true
-     style="background: url('https://kcide.asia/PicGo/20250521153237608.jpeg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/beijingtu/3b619ed988f4493bada3aee66bbacae2.jpeg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
@@ -292,7 +296,7 @@
 <li>不安全的镜像</li>
 <li>敏感信息泄露</li>
 </ol>
-<p><img src="/./img/Snipaste_2025-05-30_01-07-39.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-05-30_01-07-39.png" srcset="/img/loading.gif" lazyload></p>
 <h2 id="前渗透："><a href="#前渗透：" class="headerlink" title="前渗透："></a>前渗透：</h2><ol>
 <li>判断在Docker中(看后面的内容)<ol>
 <li>没有拿到权限：端口扫描详细信息，根据应用对象表现</li>
@@ -321,7 +325,7 @@
 <figure class="highlight ruby"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs ruby">www-data<br>/var/www/html/hackable/uploads/ &gt;cat /<span class="hljs-built_in">proc</span>/<span class="hljs-number">1</span>/cgroup<br><span class="hljs-number">11</span><span class="hljs-symbol">:devices</span><span class="hljs-symbol">:/docker/a7bbeba3c52b85a2a24274cd9240205045de6f809c3437880a5239b5deac5a6a</span><br><span class="hljs-number">10</span><span class="hljs-symbol">:cpuacct</span>,<span class="hljs-symbol">cpu:</span>/docker/a7bbeba3c52b85a2a24274cd9240205045de6f809c3437880a5239b5deac5a6a<br><span class="hljs-number">9</span><span class="hljs-symbol">:memory</span><span class="hljs-symbol">:/docker/a7bbeba3c52b85a2a24274cd9240205045de6f809c3437880a5239b5deac5a6a</span><br><span class="hljs-number">8</span><span class="hljs-symbol">:cpuset</span><span class="hljs-symbol">:/docker/a7bbeba3c52b85a2a24274cd9240205045de6f809c3437880a5239b5deac5a6a</span><br><span class="hljs-number">7</span><span class="hljs-symbol">:blkio</span><span class="hljs-symbol">:/docker/a7bbeba3c52b85a2a24274cd9240205045de6f809c3437880a5239b5deac5a6a</span><br><span class="hljs-number">6</span><span class="hljs-symbol">:perf_event</span><span class="hljs-symbol">:/docker/a7bbeba3c52b85a2a24274cd9240205045de6f809c3437880a5239b5deac5a6a</span><br><span class="hljs-number">5</span><span class="hljs-symbol">:hugetlb</span><span class="hljs-symbol">:/docker/a7bbeba3c52b85a2a24274cd9240205045de6f809c3437880a5239b5deac5a6a</span><br><span class="hljs-number">4</span><span class="hljs-symbol">:pids</span><span class="hljs-symbol">:/docker/a7bbeba3c52b85a2a24274cd9240205045de6f809c3437880a5239b5deac5a6a</span><br><span class="hljs-number">3</span><span class="hljs-symbol">:freezer</span><span class="hljs-symbol">:/docker/a7bbeba3c52b85a2a24274cd9240205045de6f809c3437880a5239b5deac5a6a</span><br><span class="hljs-number">2</span><span class="hljs-symbol">:net_prio</span>,<span class="hljs-symbol">net_cls:</span>/docker/a7bbeba3c52b85a2a24274cd9240205045de6f809c3437880a5239b5deac5a6a<br><span class="hljs-number">1</span><span class="hljs-symbol">:name=systemd</span><span class="hljs-symbol">:/docker/a7bbeba3c52b85a2a24274cd9240205045de6f809c3437880a5239b5deac5a6a</span><br>/var/www/html/hackable/uploads/ &gt;<br></code></pre></td></tr></table></figure>
 
 <p>注意：有可能因为权限问题可能会查不出来，如下图所示：</p>
-<p><img src="/./img/Snipaste_2025-05-29_13-34-20.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-05-29_13-34-20.png" srcset="/img/loading.gif" lazyload></p>
 <h5 id="1-2-检查-dockerenv文件-主要"><a href="#1-2-检查-dockerenv文件-主要" class="headerlink" title="1.2 检查 &#x2F;.dockerenv文件 (主要)"></a>1.2 检查 &#x2F;.dockerenv文件 (主要)</h5><p>通过判断根目录下的 .dockerenv 文件是否存在，可以简单的识别docker环境</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">ls</span> -alh /.dockerenv<br></code></pre></td></tr></table></figure>
 
@@ -430,10 +434,10 @@
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker pull vulfocus/shiro-721<br>启动靶机（特权模式启动）：<br>docker run --<span class="hljs-built_in">rm</span> --privileged=<span class="hljs-literal">true</span> -it -p 8888:8080 vulfocus/shiro-721   <br></code></pre></td></tr></table></figure>
 
 <p>使用shiro工具梭哈，发现是root权限，但是处于docker中，进行docker逃逸</p>
-<p><img src="/./img/Snipaste_2025-05-29_17-18-59.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-05-29_17-18-59.png" srcset="/img/loading.gif" lazyload></p>
 <p>方法一：使用特权模式</p>
 <p>1.检测当前是不是特权模式</p>
-<p><img src="/./img/Snipaste_2025-05-29_17-24-25.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-05-29_17-24-25.png" srcset="/img/loading.gif" lazyload></p>
 <p>2.和特权模式相似…</p>
 <p>注意：java大部分都是高权限，php需提权……如果docker中不是root用户，就不能进行逃离，权限不够，所以逃离一般都是java的网站</p>
 <h2 id="有用的东西："><a href="#有用的东西：" class="headerlink" title="有用的东西："></a>有用的东西：</h2><h4 id="Webshell上传目录-本机传给docker文件："><a href="#Webshell上传目录-本机传给docker文件：" class="headerlink" title="Webshell上传目录 &#x2F; 本机传给docker文件："></a>Webshell上传目录 &#x2F; 本机传给docker文件：</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker默认的目录是：/usr/local/tomcat/webapps/ROOT/木马.jsp<br>docker_IP：8080/木马.jsp<br><br>[java@localhost tmp]$ <span class="hljs-built_in">sudo</span> docker <span class="hljs-built_in">cp</span> cdk_linux_amd64 841d2cad0001:/<br>[<span class="hljs-built_in">sudo</span>] password <span class="hljs-keyword">for</span> java: <br>Successfully copied 12MB to 841d2cad0001:/<br></code></pre></td></tr></table></figure>
@@ -626,7 +630,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>XCDH</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <div class="site-stat"> <span>全站累计约 <b>192.9</b>k 字（≈<b>192,932</b> 字）</span> </div> <div class="site-copyright"> Copyright © 2025-<span id="site-year">2026</span> <b>XCDH</b> Blog </div> <div class="site-powered"> Powered by <a href="https://hexo.io" target="_blank" rel="nofollow noopener">Hexo</a> &amp; <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener">Fluid</a> </div> <div class="site-stat"> <span>本站已安全运行：<b id="site-uptime" data-start="2025-05-21T00:00:00+08:00">--</b></span> </div> <style> .site-stat, .site-copyright, .site-powered { line-height: 1.9; } .site-stat b, .site-copyright b { font-weight: 600; } #site-uptime { font-variant-numeric: tabular-nums; letter-spacing: .02em; } </style> <script> (function () { var yearEl = document.getElementById("site-year"); if (yearEl) { yearEl.textContent = new Date().getFullYear(); } var el = document.getElementById("site-uptime"); if (!el) { return; } var start = new Date(el.getAttribute("data-start")).getTime(); function pad(n) { return n < 10 ? "0" + n : "" + n; } function tick() { var t = Date.now() - start; if (t < 0) { t = 0; } var d = Math.floor(t / 86400000); var h = Math.floor((t % 86400000) / 3600000); var m = Math.floor((t % 3600000) / 60000); var s = Math.floor((t % 60000) / 1000); el.textContent = d + "天" + pad(h) + "小时" + pad(m) + "分" + pad(s) + "秒"; } tick(); setInterval(tick, 1000); })(); </script> 
     </div>
   
   

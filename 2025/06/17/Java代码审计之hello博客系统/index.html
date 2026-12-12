@@ -44,7 +44,7 @@
 <meta property="og:image" content="http://example.com/img/Snipaste_2025-06-17_19-59-29.png">
 <meta property="og:image" content="http://example.com/img/Snipaste_2025-06-17_20-05-23.png">
 <meta property="article:published_time" content="2025-06-17T05:03:50.000Z">
-<meta property="article:modified_time" content="2025-06-18T01:51:21.576Z">
+<meta property="article:modified_time" content="2026-12-01T12:48:06.787Z">
 <meta property="article:author" content="John Doe">
 <meta property="article:tag" content="Java">
 <meta property="article:tag" content="项目练习">
@@ -85,6 +85,10 @@
     <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
   
 
+
+
+  
+<link rel="stylesheet" href="/css/code-window.css">
 
 
 
@@ -213,7 +217,7 @@
   
 
 <div id="banner" class="banner" parallax=true
-     style="background: url('https://kcide.asia/PicGo/20250521153237608.jpeg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/beijingtu/3b619ed988f4493bada3aee66bbacae2.jpeg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
@@ -303,22 +307,22 @@
 <figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-comment">&lt;!-- H2Database --&gt;</span><br><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span><br><span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>com.h2database<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span><br><span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>h2<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br><span class="hljs-tag">&lt;<span class="hljs-name">scope</span>&gt;</span>runtime<span class="hljs-tag">&lt;/<span class="hljs-name">scope</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span><br></code></pre></td></tr></table></figure>
 
 <p>curl + 左键 点击h2 进入pom文件，版本号为1.4.197 版本存在 CVE-2021-42392 漏洞（远程代码执行漏洞&#x2F;JNDI 注入漏洞） </p>
-<p><img src="/./img/Snipaste_2025-06-17_13-24-23.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-17_13-24-23.png" srcset="/img/loading.gif" lazyload></p>
 <p>利用前提：配置文件需要满足三点(src&#x2F;main&#x2F;resources&#x2F;application.yaml)</p>
 <ol>
 <li>w<strong>eb-allow-others: true</strong>，这个设置允许其他网络上的计算机访问H2数据库的控制台。通常情况下，H2数据库的控制台只允许本地访问，但设置为 true 后，其他计算机也可以通过网络访问该控制台。</li>
 <li><strong>enabled: true</strong>，这个设置启用了H2数据库的控制台。将其设置为 true 后，你就可以通过下述配置的路径访问H2数据库的控制台。</li>
 <li><strong>path: &#x2F;h2-console</strong>，这是H2数据库控制台的路径配置。它指定了通过Web浏览器访问控制台的URL路径。在这个例子中，控制台可以通过 <a target="_blank" rel="noopener" href="http://yourdomain/h2-consol">http://yourdomain/h2-consol</a></li>
 </ol>
-<p><img src="/./img/Snipaste_2025-06-17_13-27-27.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-17_13-27-27.png" srcset="/img/loading.gif" lazyload></p>
 <p>访问 <a target="_blank" rel="noopener" href="http://localhost:8090/h2-console/login.jsp">http://localhost:8090/h2-console/login.jsp</a> ，可以看到 H2 控制台</p>
-<p><img src="/./img/Snipaste_2025-06-17_13-29-49.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-17_13-29-49.png" srcset="/img/loading.gif" lazyload></p>
 <h2 id="二-单点漏洞审计"><a href="#二-单点漏洞审计" class="headerlink" title="二. 单点漏洞审计"></a>二. 单点漏洞审计</h2><h3 id="2-1-1-任意文件删除漏洞代码审计"><a href="#2-1-1-任意文件删除漏洞代码审计" class="headerlink" title="2.1.1 任意文件删除漏洞代码审计"></a>2.1.1 <strong>任意文件删除漏洞代码审计</strong></h3><p>先进行添加备份的操作：</p>
-<p><img src="/./img/Snipaste_2025-06-17_15-43-36.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-17_15-43-36.png" srcset="/img/loading.gif" lazyload></p>
 <p>正向梳理功能时，发现后台设置下博客备份功能存在一个删除功能，通过抓包发现是根据文件名进行的删除操作，可能存在任意文件删除漏洞，如下图所示：</p>
-<p><img src="/./img/Snipaste_2025-06-17_15-45-39.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-17_15-45-39.png" srcset="/img/loading.gif" lazyload></p>
 <p>通过抓包获取到接口名为 &#x2F;admin&#x2F;backup&#x2F;delBackup，通过关键字逐一尝试，最终使用关键字delBackup 定位到该接口的 Controller 层代码为 BackupController</p>
-<p><img src="/./img/Snipaste_2025-06-17_15-47-56.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-17_15-47-56.png" srcset="/img/loading.gif" lazyload></p>
 <p>代码审计：</p>
 <ol>
 <li>双击第 213 行的 fileName 参数，通过高亮显示 fileName 以及 type 参数在第 215 行处被使用</li>
@@ -331,31 +335,31 @@
 <li>单击 srcPath 的高亮显示，可以看到在第 217 行使用了 FileUtil.del 方法对srcPath 进行了操作，通过名字可以猜出这就是文件删除方法了。将鼠标悬停在该方法处，可以看到是hutool 组件下的方法</li>
 <li>进入 FileUtil.del 方法，就是单纯的删除操作。（一般来说组件本身不会做任意文件操作防护的，因此需要自行编写防护代码，从上述两步操作中可以看到，该接口并没有任何防止跨目录的操作，从功能点思考可能会造成任意文件删除漏洞。）</li>
 </ol>
-<p><img src="/./img/Snipaste_2025-06-17_15-55-39.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-17_15-55-39.png" srcset="/img/loading.gif" lazyload></p>
 <h3 id="2-1-2-漏洞验证"><a href="#2-1-2-漏洞验证" class="headerlink" title="2.1.2 漏洞验证"></a>2.1.2 漏洞验证</h3><p>通过上面的分析可以看见路径是C:\Users\HW&#x2F;halo&#x2F;backup&#x2F;posts&#x2F;posts_backup_20250617153812.zip，在C:\Users\HW&#x2F;halo&#x2F;backup&#x2F;路径下添加一个文件，以便测试</p>
-<p><img src="/./img/Snipaste_2025-06-17_15-58-19.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-17_15-58-19.png" srcset="/img/loading.gif" lazyload></p>
 <p>验证步骤：</p>
 <p>​     在后端页面的备份管理处点击删除按钮，并进行抓包，将fileName参数后面的文件写成想要删除的文件名demo.txt(注意需要目录穿越一下)</p>
 <figure class="highlight http"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs http"><span class="hljs-keyword">GET</span> <span class="hljs-string">/admin/backup/delBackup?type=posts&amp;fileName=../demo.txt</span> <span class="hljs-meta">HTTP/1.1</span><br><span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>localhost:8090<br><span class="hljs-attribute">Cookie</span><span class="hljs-punctuation">: </span>JSESSIONID=06gI4Fomcb1KJ0qNhp-ooVhbPFPz2W5ZxmIRA9Nj<br><span class="hljs-attribute">Accept</span><span class="hljs-punctuation">: </span>application/json, text/javascript, */*; q=0.01<br><span class="hljs-attribute">Referer</span><span class="hljs-punctuation">: </span>http://localhost:8090/admin/backup?type=posts<br><span class="hljs-attribute">Accept-Encoding</span><span class="hljs-punctuation">: </span>gzip, deflate, br, zstd<br><span class="hljs-attribute">Sec-Fetch-Dest</span><span class="hljs-punctuation">: </span>empty<br><span class="hljs-attribute">sec-ch-ua-platform</span><span class="hljs-punctuation">: </span>&quot;Windows&quot;<br><span class="hljs-attribute">Sec-Fetch-Mode</span><span class="hljs-punctuation">: </span>cors<br><span class="hljs-attribute">Accept-Language</span><span class="hljs-punctuation">: </span>zh-CN,zh;q=0.9<br><span class="hljs-attribute">sec-ch-ua</span><span class="hljs-punctuation">: </span>&quot;Google Chrome&quot;;v=&quot;135&quot;, &quot;Not-A.Brand&quot;;v=&quot;8&quot;, &quot;Chromium&quot;;v=&quot;135&quot;<br><span class="hljs-attribute">Sec-Fetch-Site</span><span class="hljs-punctuation">: </span>same-origin<br><span class="hljs-attribute">User-Agent</span><span class="hljs-punctuation">: </span>Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36<br><span class="hljs-attribute">X-Requested-With</span><span class="hljs-punctuation">: </span>XMLHttpRequest<br><span class="hljs-attribute">sec-ch-ua-mobile</span><span class="hljs-punctuation">: </span>?0<br></code></pre></td></tr></table></figure>
 
 <p>删除成功：</p>
-<p><img src="/./img/Snipaste_2025-06-17_16-02-25.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-17_16-02-25.png" srcset="/img/loading.gif" lazyload></p>
 <h3 id="2-1-3-SSRF-漏洞代码审计"><a href="#2-1-3-SSRF-漏洞代码审计" class="headerlink" title="2.1.3  SSRF 漏洞代码审计"></a>2.1.3  SSRF 漏洞代码审计</h3><p>正向梳理功能时，发现系统内安装主题处，可通过远程拉去的方式下载主题，可能会存在 SSRF 漏洞。</p>
-<p><img src="/./img/Snipaste_2025-06-17_16-07-36.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-17_16-07-36.png" srcset="/img/loading.gif" lazyload></p>
 <p>通过抓包获取到接口名是 &#x2F;admin&#x2F;themes&#x2F;clone ,关键字搜索&#x2F;clone 定位到该接口的 Controller 层代码为 ThemeController</p>
-<p><img src="/./img/Snipaste_2025-06-17_16-12-17.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-17_16-12-17.png" srcset="/img/loading.gif" lazyload></p>
 <ol>
 <li>单击 remoteAddr 查看传递调用关系，在第 186 行处进行了 isBlank 判空操作，没什么其他值得注意的。然后就直接到第 190 行，进行了 git clone 拼接传入的 remoteAddr 参数操作，使用的是 RuntimeUtil.execForStr 方法执行命令</li>
 <li>分析 RuntimeUtil.execForStr 方法。Ctrl加鼠标左键点击 execForStr，进入该方法，发现该方法是 Hutool 组件下的工具类，其中底层就是使用的 ProcessBuilder 执行的命令，没什么其他额外需要注意的代码</li>
 <li>总结来说，底层使用 ProcessBuilder 执行了 git clone 拼接 remoteAddr 的命令，其中remoteAddr 我们可控，进而通过 git clone 可以进行了网络请求操作，导致触发 SSRF 漏洞。简单说就是 ProcessBuilder 命令执行加上 git clone 触发的 SSRF 漏洞</li>
 </ol>
-<p><img src="/./img/Snipaste_2025-06-17_16-39-41.png" srcset="/img/loading.gif" lazyload></p>
-<h3 id="2-1-3-漏洞验证："><a href="#2-1-3-漏洞验证：" class="headerlink" title="2.1.3 漏洞验证："></a>2.1.3 漏洞验证：</h3><p><img src="/./img/Snipaste_2025-06-17_16-58-32.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-17_16-39-41.png" srcset="/img/loading.gif" lazyload></p>
+<h3 id="2-1-3-漏洞验证："><a href="#2-1-3-漏洞验证：" class="headerlink" title="2.1.3 漏洞验证："></a>2.1.3 漏洞验证：</h3><p><img src="/../img/Snipaste_2025-06-17_16-58-32.png" srcset="/img/loading.gif" lazyload></p>
 <p>也可以探测内网端口开放情况，通过响应时长判断出端口开放情况</p>
 <h3 id="2-1-4-任意文件写入"><a href="#2-1-4-任意文件写入" class="headerlink" title="2.1.4 任意文件写入"></a>2.1.4 任意文件写入</h3><p>正向梳理功能时发现系统内存在一处主题编辑功能，通过文件名进行内容写入，可能存在任意文件写入漏洞</p>
-<p><img src="/./img/Snipaste_2025-06-17_19-41-41.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-17_19-41-41.png" srcset="/img/loading.gif" lazyload></p>
 <p>过抓包获取到接口名为 &#x2F;admin&#x2F;themes&#x2F;editor&#x2F;save ，通过关键字逐一尝试，最终使用关键字 &#x2F;editor&#x2F;save 定位到该接口的 Controller 层代码为 ThemeController</p>
-<p><img src="/./img/Snipaste_2025-06-17_19-42-55.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-17_19-42-55.png" srcset="/img/loading.gif" lazyload></p>
 <p>代码审计分析:</p>
 <ol>
 <li>第一步，可以看到接口接收两个参数分别为 tplName 和 tplContent，通过抓取接口数据包时，我们可以知道 tplName 为模板名字，tplContent 为写入内容</li>
@@ -363,8 +367,8 @@
 <li>分析第 308 行代码，创建了一个 File 对象，传入的两个参数为basePath.getAbsolutePath() 和 themePath.toString() ，themePath 就不说了，就是上面获取主题路径操作，只不过进行了 toString() 操作。而 basePath.getAbsolutePath() 来自第 302 行，根据注释该段代码操作为 获取项目根路径 ，使用了ResourceUtils.getURL(“classpath:”).getPath() 方法。最后，使用 basePath.getAbsolutePath() 来获取文件的绝对路径， getAbsolutePath() 是 File 类中的一个方法。</li>
 <li>分析最后两行，这就很简单了，就是创建一个 FileWriter 对象，用于将内容写入到模板文件中，其中 tplPath 就是上面分析的路径，tplContent 就是从前端传来的参数，也就是写入的内容。其中要注意的是，使用 FileWriter 对象写入内容，如果指定的文件路径不存在的话， FileWriter 会自动创建一个新的文件</li>
 </ol>
-<p><img src="/./img/Snipaste_2025-06-17_19-59-29.png" srcset="/img/loading.gif" lazyload></p>
-<h3 id="2-1-5-漏洞复现"><a href="#2-1-5-漏洞复现" class="headerlink" title="2.1.5 漏洞复现"></a>2.1.5 漏洞复现</h3><p><img src="/./img/Snipaste_2025-06-17_20-05-23.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-17_19-59-29.png" srcset="/img/loading.gif" lazyload></p>
+<h3 id="2-1-5-漏洞复现"><a href="#2-1-5-漏洞复现" class="headerlink" title="2.1.5 漏洞复现"></a>2.1.5 漏洞复现</h3><p><img src="/../img/Snipaste_2025-06-17_20-05-23.png" srcset="/img/loading.gif" lazyload></p>
 
                 
               </div>
@@ -571,7 +575,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>XCDH</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <div class="site-stat"> <span>全站累计约 <b>192.9</b>k 字（≈<b>192,932</b> 字）</span> </div> <div class="site-copyright"> Copyright © 2025-<span id="site-year">2026</span> <b>XCDH</b> Blog </div> <div class="site-powered"> Powered by <a href="https://hexo.io" target="_blank" rel="nofollow noopener">Hexo</a> &amp; <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener">Fluid</a> </div> <div class="site-stat"> <span>本站已安全运行：<b id="site-uptime" data-start="2025-05-21T00:00:00+08:00">--</b></span> </div> <style> .site-stat, .site-copyright, .site-powered { line-height: 1.9; } .site-stat b, .site-copyright b { font-weight: 600; } #site-uptime { font-variant-numeric: tabular-nums; letter-spacing: .02em; } </style> <script> (function () { var yearEl = document.getElementById("site-year"); if (yearEl) { yearEl.textContent = new Date().getFullYear(); } var el = document.getElementById("site-uptime"); if (!el) { return; } var start = new Date(el.getAttribute("data-start")).getTime(); function pad(n) { return n < 10 ? "0" + n : "" + n; } function tick() { var t = Date.now() - start; if (t < 0) { t = 0; } var d = Math.floor(t / 86400000); var h = Math.floor((t % 86400000) / 3600000); var m = Math.floor((t % 3600000) / 60000); var s = Math.floor((t % 60000) / 1000); el.textContent = d + "天" + pad(h) + "小时" + pad(m) + "分" + pad(s) + "秒"; } tick(); setInterval(tick, 1000); })(); </script> 
     </div>
   
   

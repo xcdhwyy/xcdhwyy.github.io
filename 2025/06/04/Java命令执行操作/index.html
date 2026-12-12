@@ -30,7 +30,7 @@
 <meta property="og:image" content="http://example.com/img/Snipaste_2025-06-04_09-49-40.png">
 <meta property="og:image" content="http://example.com/img/Snipaste_2025-06-04_09-53-15.png">
 <meta property="article:published_time" content="2025-06-04T00:29:57.000Z">
-<meta property="article:modified_time" content="2025-06-11T08:41:50.589Z">
+<meta property="article:modified_time" content="2026-12-01T12:48:06.792Z">
 <meta property="article:author" content="John Doe">
 <meta property="article:tag" content="Java">
 <meta name="twitter:card" content="summary_large_image">
@@ -70,6 +70,10 @@
     <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
   
 
+
+
+  
+<link rel="stylesheet" href="/css/code-window.css">
 
 
 
@@ -198,7 +202,7 @@
   
 
 <div id="banner" class="banner" parallax=true
-     style="background: url('https://kcide.asia/PicGo/20250521153237608.jpeg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/beijingtu/3b619ed988f4493bada3aee66bbacae2.jpeg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
@@ -321,7 +325,7 @@
 </tbody></table>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">import</span> java.io.*;<br><span class="hljs-keyword">import</span> java.nio.charset.Charset;<br><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">ExecRuntime</span> &#123;<br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">(String[] args)</span> <span class="hljs-keyword">throws</span> Exception &#123;<br>        <span class="hljs-type">String</span> <span class="hljs-variable">command1</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;cmd /c whoami&quot;</span>;<br>        <span class="hljs-comment">//windows环境下执行</span><br>        String[] command2 = &#123;<span class="hljs-string">&quot;powershell&quot;</span>,<span class="hljs-string">&quot;/c&quot;</span>,<span class="hljs-string">&quot;ping www.baidu.com&quot;</span>&#125;;<br>        <span class="hljs-comment">//String[] command2 = &#123;&quot;cmd&quot;,&quot;/c&quot;, &quot;py&quot;,&quot;-3&quot;, &quot;C:\\Users\\powerful\\Desktop\\dirsearch-0.4.2\\dirsearch.py&quot;, &quot;-u&quot;, &quot;https://www.baidu.com&quot;, &quot;-e *&quot;&#125;;</span><br>        <span class="hljs-comment">//Linux环境下执行，也可以是bash，</span><br>        <span class="hljs-comment">//String[] command3 = &#123;&quot;/bin/sh&quot;, &quot;/root/xxx.sh&quot;, &quot;xxx.sh所需的参数&quot;&#125;;</span><br>        <span class="hljs-comment">//exec执行字符串命令</span><br>        cmdstring(command1);<br>        <span class="hljs-comment">//exec以数组方式接受多个参数并执行</span><br>        cmdarray(command2);<br>    &#125;<br>    <span class="hljs-comment">//exec执行 字符串 命令</span><br>    <span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">cmdstring</span><span class="hljs-params">(String command)</span> <span class="hljs-keyword">throws</span> IOException &#123;<br>        <span class="hljs-type">String</span> <span class="hljs-variable">line</span> <span class="hljs-operator">=</span> <span class="hljs-literal">null</span>;<br>        <span class="hljs-type">Process</span> <span class="hljs-variable">process</span> <span class="hljs-operator">=</span> Runtime.getRuntime().exec(command);<br>        <span class="hljs-comment">//使用BufferedReader设置编码解决执行命令响应中文乱码问题</span><br>        <span class="hljs-type">BufferedReader</span> <span class="hljs-variable">bufferedReader</span> <span class="hljs-operator">=</span><br>                    <span class="hljs-keyword">new</span> <span class="hljs-title class_">BufferedReader</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">InputStreamReader</span>(process.getInputStream(), Charset.forName(<span class="hljs-string">&quot;GBK&quot;</span>)));<br>        <span class="hljs-keyword">while</span> ((line = bufferedReader.readLine()) != <span class="hljs-literal">null</span>) &#123;<br>            System.out.println(line);<br>        &#125;<br>    &#125;<br>    <span class="hljs-comment">//exec以 数组方式 接受多个参数并执行</span><br>    <span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">cmdarray</span><span class="hljs-params">(String[] command)</span> <span class="hljs-keyword">throws</span> IOException &#123;<br>        <span class="hljs-type">String</span> <span class="hljs-variable">line</span> <span class="hljs-operator">=</span> <span class="hljs-literal">null</span>;<br>        <span class="hljs-type">Process</span> <span class="hljs-variable">process</span> <span class="hljs-operator">=</span> Runtime.getRuntime().exec(command);<br>        <span class="hljs-comment">//使用BufferedReader设置编码解决执行命令响应中文乱码问题</span><br>        <span class="hljs-type">BufferedReader</span> <span class="hljs-variable">bufferedReader</span> <span class="hljs-operator">=</span><br>                <span class="hljs-keyword">new</span> <span class="hljs-title class_">BufferedReader</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">InputStreamReader</span>(process.getInputStream(), Charset.forName(<span class="hljs-string">&quot;GBK&quot;</span>)));<br>        <span class="hljs-keyword">while</span> ((line = bufferedReader.readLine()) != <span class="hljs-literal">null</span>) &#123;<br>            System.out.println(line);<br>        &#125;<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-<p>本质上调用的是 ProcessBuilder 方法：<br><img src="/./img/Snipaste_2025-06-04_09-32-14.png" srcset="/img/loading.gif" lazyload></p>
+<p>本质上调用的是 ProcessBuilder 方法：<br><img src="/../img/Snipaste_2025-06-04_09-32-14.png" srcset="/img/loading.gif" lazyload></p>
 <h2 id="二-java-lang-ProcessBuilder-执行命令"><a href="#二-java-lang-ProcessBuilder-执行命令" class="headerlink" title="二.  java.lang.ProcessBuilder 执行命令"></a>二.  <strong>java.lang.ProcessBuilder</strong> 执行命令</h2><p>在上面介绍了java.lang。java.lang.Runtime是其中的一个API。而 java.lang.ProcessBuilder 也是java.lang中的一个API。该类主要用于<strong>创建操作系统进程</strong>。</p>
 <h4 id="2-1-command-方法"><a href="#2-1-command-方法" class="headerlink" title="2.1 command() 方法"></a>2.1 <strong>command()</strong> 方法</h4><p>command() 方法主要用于<strong>设置要执行的命令</strong>。</p>
 <p>command() 方法传参有两种方式，一种是可变的字符串（简单说就是可以传入普通字符串，或者字符串数组），另一种是字符串列表</p>
@@ -343,8 +347,8 @@
 <figure class="highlight abnf"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs abnf">ProcessBuilder processBuilder <span class="hljs-operator">=</span> new ProcessBuilder((<span class="hljs-string">&quot;whoami&quot;</span>))<span class="hljs-comment">;</span><br></code></pre></td></tr></table></figure>
 
 <p>start方法实际调用的是 Process start 方法</p>
-<p><img src="/./img/Snipaste_2025-06-04_09-49-40.png" srcset="/img/loading.gif" lazyload></p>
-<p><img src="/./img/Snipaste_2025-06-04_09-53-15.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-04_09-49-40.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-04_09-53-15.png" srcset="/img/loading.gif" lazyload></p>
 <h2 id="三-java-lang-UNIXProcess-ProcessImpl-执行命令"><a href="#三-java-lang-UNIXProcess-ProcessImpl-执行命令" class="headerlink" title="三.  java.lang.UNIXProcess&#x2F;ProcessImpl 执行命令"></a>三.  <strong>java.lang.UNIXProcess&#x2F;ProcessImpl</strong> 执行命令</h2><p>首先对于 UNIXProcess 和 ProcessImpl 可以理解本就是一个东西，因为在 JDK9 的时候把UNIXProcess 合并到了 ProcessImpl 当中了。</p>
 <p>UNIXProcess 和 ProcessImpl 最终都是调用 native 执行系统命令的类，这个类提供了一个叫 forkAndExec 的native方法，如方法名所述主要是通过 fork&amp;exec 来执行本地系统命令。</p>
 <p>UNIXProcess类是*nix系统在 java 程序中的体现，可以使用该类创建新进程，实现与    fork 类似的功能（对于Windows系统，使用的是java.lang.ProcessImpl类）</p>
@@ -558,7 +562,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>XCDH</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <div class="site-stat"> <span>全站累计约 <b>192.9</b>k 字（≈<b>192,932</b> 字）</span> </div> <div class="site-copyright"> Copyright © 2025-<span id="site-year">2026</span> <b>XCDH</b> Blog </div> <div class="site-powered"> Powered by <a href="https://hexo.io" target="_blank" rel="nofollow noopener">Hexo</a> &amp; <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener">Fluid</a> </div> <div class="site-stat"> <span>本站已安全运行：<b id="site-uptime" data-start="2025-05-21T00:00:00+08:00">--</b></span> </div> <style> .site-stat, .site-copyright, .site-powered { line-height: 1.9; } .site-stat b, .site-copyright b { font-weight: 600; } #site-uptime { font-variant-numeric: tabular-nums; letter-spacing: .02em; } </style> <script> (function () { var yearEl = document.getElementById("site-year"); if (yearEl) { yearEl.textContent = new Date().getFullYear(); } var el = document.getElementById("site-uptime"); if (!el) { return; } var start = new Date(el.getAttribute("data-start")).getTime(); function pad(n) { return n < 10 ? "0" + n : "" + n; } function tick() { var t = Date.now() - start; if (t < 0) { t = 0; } var d = Math.floor(t / 86400000); var h = Math.floor((t % 86400000) / 3600000); var m = Math.floor((t % 3600000) / 60000); var s = Math.floor((t % 60000) / 1000); el.textContent = d + "天" + pad(h) + "小时" + pad(m) + "分" + pad(s) + "秒"; } tick(); setInterval(tick, 1000); })(); </script> 
     </div>
   
   

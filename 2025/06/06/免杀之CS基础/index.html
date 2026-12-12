@@ -38,7 +38,7 @@
 <meta property="og:image" content="http://example.com/img/Snipaste_2025-06-07_16-05-34.png">
 <meta property="og:image" content="http://example.com/img/Snipaste_2025-06-07_16-35-11.png">
 <meta property="article:published_time" content="2025-06-06T13:11:01.000Z">
-<meta property="article:modified_time" content="2025-06-07T08:48:39.229Z">
+<meta property="article:modified_time" content="2026-12-01T12:48:06.806Z">
 <meta property="article:author" content="John Doe">
 <meta property="article:tag" content="免杀">
 <meta name="twitter:card" content="summary_large_image">
@@ -78,6 +78,10 @@
     <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
   
 
+
+
+  
+<link rel="stylesheet" href="/css/code-window.css">
 
 
 
@@ -206,7 +210,7 @@
   
 
 <div id="banner" class="banner" parallax=true
-     style="background: url('https://kcide.asia/PicGo/20250521153237608.jpeg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/beijingtu/3b619ed988f4493bada3aee66bbacae2.jpeg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
@@ -309,8 +313,8 @@
 
 
 
-<h2 id="二-木马上线："><a href="#二-木马上线：" class="headerlink" title="二. 木马上线："></a>二. 木马上线：</h2><h4 id="2-1-exe上线-（有阶段-Staged）"><a href="#2-1-exe上线-（有阶段-Staged）" class="headerlink" title="2.1 exe上线 （有阶段 Staged）"></a>2.1 exe上线 （有阶段 Staged）</h4><p><img src="/./img/Snipaste_2025-06-06_22-23-54.png" srcset="/img/loading.gif" lazyload></p>
-<h4 id="2-2-exe上线-无阶段-Stageless"><a href="#2-2-exe上线-无阶段-Stageless" class="headerlink" title="2.2 exe上线 (无阶段  Stageless)"></a>2.2 exe上线 (无阶段  Stageless)</h4><p><img src="/./img/Snipaste_2025-06-06_22-25-00.png" srcset="/img/loading.gif" lazyload></p>
+<h2 id="二-木马上线："><a href="#二-木马上线：" class="headerlink" title="二. 木马上线："></a>二. 木马上线：</h2><h4 id="2-1-exe上线-（有阶段-Staged）"><a href="#2-1-exe上线-（有阶段-Staged）" class="headerlink" title="2.1 exe上线 （有阶段 Staged）"></a>2.1 exe上线 （有阶段 Staged）</h4><p><img src="/../img/Snipaste_2025-06-06_22-23-54.png" srcset="/img/loading.gif" lazyload></p>
+<h4 id="2-2-exe上线-无阶段-Stageless"><a href="#2-2-exe上线-无阶段-Stageless" class="headerlink" title="2.2 exe上线 (无阶段  Stageless)"></a>2.2 exe上线 (无阶段  Stageless)</h4><p><img src="/../img/Snipaste_2025-06-06_22-25-00.png" srcset="/img/loading.gif" lazyload></p>
 <h4 id="两者之间的区别："><a href="#两者之间的区别：" class="headerlink" title="两者之间的区别："></a>两者之间的区别：</h4><h5 id="Staged（有阶段-artifact-exe）"><a href="#Staged（有阶段-artifact-exe）" class="headerlink" title="Staged（有阶段 artifact.exe）:"></a><strong>Staged（有阶段 artifact.exe）:</strong></h5><p>​	<strong>定义：</strong> 在有阶段的执行方式中，Cobalt Strike Payload 分为两个主要阶段，即 <strong>Stager</strong> 和 <strong>Stage</strong>。</p>
 <p>​	<strong>Stager（初始执行载荷）：</strong> 执行的时候会去下载一个（大马）东西（本质：小马拉大马）</p>
 <p>​		<strong>定义：</strong> Stager是Stage 1，是一个较小的、轻量级的初始执行载荷。</p>
@@ -333,7 +337,7 @@
 
 <h4 id="3-1-2-修改默认证书"><a href="#3-1-2-修改默认证书" class="headerlink" title="3.1.2 修改默认证书"></a>3.1.2 修改默认证书</h4><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><code class="hljs bash">推荐付费ssl证书<br>1.购买域名,申请免费的ssl证书<br>2.修改teamserver证书密码<br>查看证书：<br>keytool -list -v -keystore cobaltstrike.store<br>Picked up _JAVA_OPTIONS: -Dawt.useSystemAAFontSettings=on -Dswing.aatext=<span class="hljs-literal">true</span><br>默认口令： Microsoft   <br><br><br><span class="hljs-comment"># 原ssl证书文件备份</span><br><span class="hljs-built_in">mv</span> cobaltstrike.store cobaltstrike.store.bak<br><span class="hljs-comment"># 生成证书, 注意是一条命令</span><br>keytool -keystore cobaltstrike_new.store -storepass 1qazwsx -keypass 1qazwsx -genkey -keyalg RSA -<span class="hljs-built_in">alias</span> qq.com -dname <span class="hljs-string">&quot;CN=US, OU=qq.com,O=Software, L=Somewhere,ST=Cyberspace, C=CN&quot;</span><br><br>//cobaltstrike_new.store:新的文件名<br>//1qazwsx：新的证书密码（Microsoft类似这个）<br>//qq.com：用到的别名<br><br><span class="hljs-comment"># ssl证书重命名（teamserver在配置文件中写死了，必须是该文件名才行）</span><br><span class="hljs-built_in">mv</span> cobaltstrike_new.store cobaltstrike.store <br><span class="hljs-comment"># 进入teamserver文件中修改刚才生成的密码</span><br>vim teamserver<br><span class="hljs-comment"># start the team server.</span><br>java -XX:ParallelGCThreads=4 -Dcobaltstrike.server_port=8080 -Dcobaltstrike.server_bindto=0.0.0.0 -Djavax.net.ssl.keyStore=./cobaltstrike.store -Djavax.net.ssl.keyStorePassword=1qazwsx -server -XX:+AggressiveHeap -XX:+UseParallelGC -classpath ./cobaltstrike.jar -javaagent:CSAgent.jar=f38eb3d1a335b252b58bc2acde81b542 -Duser.language=en server.TeamServer $*<br></code></pre></td></tr></table></figure>
 
-<p><img src="/./img/Snipaste_2025-06-07_14-04-12.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-07_14-04-12.png" srcset="/img/loading.gif" lazyload></p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-keyword">if</span> [ -e ./cobaltstrike.store ]; <span class="hljs-keyword">then</span><br>        print_info <span class="hljs-string">&quot;Will use existing X509 certificate and keystore (for SSL)&quot;</span><br><span class="hljs-keyword">else</span><br>        print_info <span class="hljs-string">&quot;Generating X509 certificate and keystore (for SSL)&quot;</span><br>        keytool -keystore ./cobaltstrike.store -storepass Microsoft -keypass Microsoft -genkey -keyalg RSA -<span class="hljs-built_in">alias</span> microsoft.com -dname <span class="hljs-string">&quot;CN=*.microsoft.com, OU=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=WA, C=US&quot;</span><br><span class="hljs-keyword">fi</span><br></code></pre></td></tr></table></figure>
 
 <p>运行即可：</p>
@@ -369,21 +373,21 @@
 <h2 id="四-CS配置Linux上线"><a href="#四-CS配置Linux上线" class="headerlink" title="四. CS配置Linux上线"></a>四. CS配置Linux上线</h2><h3 id="下载-CrossC2（只支持https协议）"><a href="#下载-CrossC2（只支持https协议）" class="headerlink" title="下载 CrossC2（只支持https协议）"></a><strong>下载 CrossC2</strong>（只支持https协议）</h3><p>1.cs默认是不支持上线linux主机的 , 但是可以通过安装CrossC2插件实现</p>
 <figure class="highlight awk"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs awk">https:<span class="hljs-regexp">//gi</span>thub.com<span class="hljs-regexp">/gloxec/</span>CrossC2/releases<br></code></pre></td></tr></table></figure>
 
-<p><img src="/./img/Snipaste_2025-06-07_16-41-00.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-07_16-41-00.png" srcset="/img/loading.gif" lazyload></p>
 <p>推荐放到 script目录下（cs目录里），编辑 CrossC2-GithubBot-2023-11-20.cna 文件</p>
 <figure class="highlight swift"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs swift">menubar(<span class="hljs-string">&quot;CrossC2&quot;</span>, <span class="hljs-string">&quot;generator&quot;</span>, <span class="hljs-number">2</span>);<br><br><span class="hljs-variable">$CC2_PATH</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;D:<span class="hljs-subst">\\</span>CS_linux<span class="hljs-subst">\\</span>coablt_strike_4.5_jx<span class="hljs-subst">\\</span>scripts<span class="hljs-subst">\\</span>&quot;</span>; # <span class="hljs-operator">&lt;--------</span> fix    <span class="hljs-comment">//注意：需要CrossC2的绝对路径（不能有中文，且最后一行需要加上\\）</span><br><span class="hljs-variable">$CC2_BIN</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;<span class="hljs-subst">\\</span>genCrossC2.Win<span class="hljs-subst">\\</span>genCrossC2.exe&quot;</span>;  <span class="hljs-comment">//使用windows的客户端的版本路径（相对路径在CC2_PATH的路径下）</span><br></code></pre></td></tr></table></figure>
 
-<p><img src="/./img/Snipaste_2025-06-07_15-10-31.png" srcset="/img/loading.gif" lazyload></p>
-<p>菜单栏就会多出一个：<br><img src="/./img/Snipaste_2025-06-07_15-11-40.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-07_15-10-31.png" srcset="/img/loading.gif" lazyload></p>
+<p>菜单栏就会多出一个：<br><img src="/../img/Snipaste_2025-06-07_15-11-40.png" srcset="/img/loading.gif" lazyload></p>
 <p>2.复制linux服务端的 .cobaltstrike.beacon_keys 文件放到 cobaltstrike.jar 目录（windows 客户机）下, 覆盖原来的cobaltstrike.beacon_keys</p>
-<p><img src="/./img/Snipaste_2025-06-07_15-16-32.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-07_15-16-32.png" srcset="/img/loading.gif" lazyload></p>
 <p>使用cs进行创建监听器（linux是我的监听器名），注意需要使用https协议</p>
 <p>第一步：</p>
-<p><img src="/./img/Snipaste_2025-06-07_15-19-56.png" srcset="/img/loading.gif" lazyload></p>
-<p><img src="/./img/Snipaste_2025-06-07_15-22-45.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-07_15-19-56.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-07_15-22-45.png" srcset="/img/loading.gif" lazyload></p>
 <p>完成：(注意不要使用 openjdk 我之前用的就生成不了，服务器端也必须要加上profile文件运行，如果上线不了，可以重启一下客户端)</p>
-<p><img src="/./img/Snipaste_2025-06-07_16-05-34.png" srcset="/img/loading.gif" lazyload></p>
-<p><img src="/./img/Snipaste_2025-06-07_16-35-11.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-07_16-05-34.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-07_16-35-11.png" srcset="/img/loading.gif" lazyload></p>
 
                 
               </div>
@@ -588,7 +592,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>XCDH</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <div class="site-stat"> <span>全站累计约 <b>192.9</b>k 字（≈<b>192,932</b> 字）</span> </div> <div class="site-copyright"> Copyright © 2025-<span id="site-year">2026</span> <b>XCDH</b> Blog </div> <div class="site-powered"> Powered by <a href="https://hexo.io" target="_blank" rel="nofollow noopener">Hexo</a> &amp; <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener">Fluid</a> </div> <div class="site-stat"> <span>本站已安全运行：<b id="site-uptime" data-start="2025-05-21T00:00:00+08:00">--</b></span> </div> <style> .site-stat, .site-copyright, .site-powered { line-height: 1.9; } .site-stat b, .site-copyright b { font-weight: 600; } #site-uptime { font-variant-numeric: tabular-nums; letter-spacing: .02em; } </style> <script> (function () { var yearEl = document.getElementById("site-year"); if (yearEl) { yearEl.textContent = new Date().getFullYear(); } var el = document.getElementById("site-uptime"); if (!el) { return; } var start = new Date(el.getAttribute("data-start")).getTime(); function pad(n) { return n < 10 ? "0" + n : "" + n; } function tick() { var t = Date.now() - start; if (t < 0) { t = 0; } var d = Math.floor(t / 86400000); var h = Math.floor((t % 86400000) / 3600000); var m = Math.floor((t % 3600000) / 60000); var s = Math.floor((t % 60000) / 1000); el.textContent = d + "天" + pad(h) + "小时" + pad(m) + "分" + pad(s) + "秒"; } tick(); setInterval(tick, 1000); })(); </script> 
     </div>
   
   

@@ -32,7 +32,7 @@
 <meta property="og:image" content="http://example.com/img/Snipaste_2025-06-13_08-29-38.png">
 <meta property="og:image" content="http://example.com/img/Snipaste_2025-06-13_08-41-41.png">
 <meta property="article:published_time" content="2025-06-07T02:10:58.000Z">
-<meta property="article:modified_time" content="2025-06-13T00:43:47.573Z">
+<meta property="article:modified_time" content="2026-12-01T12:48:06.788Z">
 <meta property="article:author" content="John Doe">
 <meta property="article:tag" content="Java">
 <meta name="twitter:card" content="summary_large_image">
@@ -72,6 +72,10 @@
     <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
   
 
+
+
+  
+<link rel="stylesheet" href="/css/code-window.css">
 
 
 
@@ -200,7 +204,7 @@
   
 
 <div id="banner" class="banner" parallax=true
-     style="background: url('https://kcide.asia/PicGo/20250521153237608.jpeg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/beijingtu/3b619ed988f4493bada3aee66bbacae2.jpeg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
@@ -322,12 +326,12 @@
 
 
 <h2 id="五-补充："><a href="#五-补充：" class="headerlink" title="五.补充："></a>五.补充：</h2><p>如果本地代码无法执行某项特定的功能（比如在登陆后才能进行代码的审计，可以使用远程调用API的方法）</p>
-<p><img src="/./img/Snipaste_2025-06-07_12-57-53.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-07_12-57-53.png" srcset="/img/loading.gif" lazyload></p>
 <p>1.远程代码    (action：明确了表单数据的发送目的地)</p>
 <figure class="highlight abnf"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs abnf">&lt;form action<span class="hljs-operator">=</span><span class="hljs-string">&quot;http://localhost:8080/video/uploadvideo&quot;</span>  enctype<span class="hljs-operator">=</span><span class="hljs-string">&quot;multipart/form-data&quot;</span> id<span class="hljs-operator">=</span><span class="hljs-string">&quot;frmUpload&quot;</span> method<span class="hljs-operator">=</span><span class="hljs-string">&quot;post&quot;</span>&gt;<br>&lt;input name<span class="hljs-operator">=</span><span class="hljs-string">&quot;uploadfile&quot;</span> type<span class="hljs-operator">=</span><span class="hljs-string">&quot;file&quot;</span>&gt;<br>&lt;input type <span class="hljs-operator">=</span><span class="hljs-string">&quot;text&quot;</span> name <span class="hljs-operator">=</span> <span class="hljs-string">&quot;fileType&quot;</span> value<span class="hljs-operator">=</span><span class="hljs-string">&quot;&quot;</span>&gt;<br>&lt;input id<span class="hljs-operator">=</span><span class="hljs-string">&quot;btnUpload&quot;</span> type<span class="hljs-operator">=</span><span class="hljs-string">&quot;submit&quot;</span> value<span class="hljs-operator">=</span><span class="hljs-string">&quot;上传&quot;</span>&gt;<br>&lt;/form&gt;<br></code></pre></td></tr></table></figure>
 
 <p>2.部署在apache服务里面，进行上传文件</p>
-<p><img src="/./img/Snipaste_2025-06-07_13-00-10.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-07_13-00-10.png" srcset="/img/loading.gif" lazyload></p>
 <h2 id="六-实战："><a href="#六-实战：" class="headerlink" title="六. 实战："></a>六. 实战：</h2><p>对于 SpingBoot项目 来说，想要SpringBoot内嵌的Tomcat对JSP解析，一定要引入相关依赖。</p>
 <figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-comment">&lt;!-- Jsp compatible--&gt;</span><br><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span><br>  <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>javax.servlet<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span><br>  <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>jstl<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span><br><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span><br>  <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>org.apache.tomcat.embed<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span><br>  <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>tomcat-embed-jasper<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br>  <span class="hljs-tag">&lt;<span class="hljs-name">scope</span>&gt;</span>provided<span class="hljs-tag">&lt;/<span class="hljs-name">scope</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span><br><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span><br>  <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>org.apache.taglibs<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span><br>  <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>taglibs-standard-impl<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span><br>  <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>1.2.5<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span><br></code></pre></td></tr></table></figure>
 
@@ -337,11 +341,11 @@
 <p>（修改成符合要求的后缀名，在通过bp进行改包）</p>
 <figure class="highlight apache"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs apache"><span class="hljs-attribute">1</span>.<span class="hljs-number">1</span> 改filename后縀名为 .jsp<br><span class="hljs-attribute">1</span>.<span class="hljs-number">2</span> Content-Type: text/plain<br></code></pre></td></tr></table></figure>
 
-<p><img src="/./img/Snipaste_2025-06-13_08-28-33.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-13_08-28-33.png" srcset="/img/loading.gif" lazyload></p>
 <p>获取文件路径：</p>
-<p><img src="/./img/Snipaste_2025-06-13_08-29-38.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-13_08-29-38.png" srcset="/img/loading.gif" lazyload></p>
 <p>getshell:</p>
-<p><img src="/./img/Snipaste_2025-06-13_08-41-41.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-13_08-41-41.png" srcset="/img/loading.gif" lazyload></p>
 
                 
               </div>
@@ -546,7 +550,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>XCDH</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <div class="site-stat"> <span>全站累计约 <b>192.9</b>k 字（≈<b>192,932</b> 字）</span> </div> <div class="site-copyright"> Copyright © 2025-<span id="site-year">2026</span> <b>XCDH</b> Blog </div> <div class="site-powered"> Powered by <a href="https://hexo.io" target="_blank" rel="nofollow noopener">Hexo</a> &amp; <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener">Fluid</a> </div> <div class="site-stat"> <span>本站已安全运行：<b id="site-uptime" data-start="2025-05-21T00:00:00+08:00">--</b></span> </div> <style> .site-stat, .site-copyright, .site-powered { line-height: 1.9; } .site-stat b, .site-copyright b { font-weight: 600; } #site-uptime { font-variant-numeric: tabular-nums; letter-spacing: .02em; } </style> <script> (function () { var yearEl = document.getElementById("site-year"); if (yearEl) { yearEl.textContent = new Date().getFullYear(); } var el = document.getElementById("site-uptime"); if (!el) { return; } var start = new Date(el.getAttribute("data-start")).getTime(); function pad(n) { return n < 10 ? "0" + n : "" + n; } function tick() { var t = Date.now() - start; if (t < 0) { t = 0; } var d = Math.floor(t / 86400000); var h = Math.floor((t % 86400000) / 3600000); var m = Math.floor((t % 3600000) / 60000); var s = Math.floor((t % 60000) / 1000); el.textContent = d + "天" + pad(h) + "小时" + pad(m) + "分" + pad(s) + "秒"; } tick(); setInterval(tick, 1000); })(); </script> 
     </div>
   
   

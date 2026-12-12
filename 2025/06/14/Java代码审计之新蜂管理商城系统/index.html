@@ -46,7 +46,7 @@
 <meta property="og:image" content="http://example.com/img/Snipaste_2025-06-14_23-30-27.png">
 <meta property="og:image" content="http://example.com/img/Snipaste_2025-06-14_23-31-54.png">
 <meta property="article:published_time" content="2025-06-14T12:35:35.000Z">
-<meta property="article:modified_time" content="2025-06-14T15:40:33.232Z">
+<meta property="article:modified_time" content="2026-12-01T12:48:06.789Z">
 <meta property="article:author" content="John Doe">
 <meta property="article:tag" content="Java">
 <meta property="article:tag" content="项目练习">
@@ -87,6 +87,10 @@
     <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
   
 
+
+
+  
+<link rel="stylesheet" href="/css/code-window.css">
 
 
 
@@ -215,7 +219,7 @@
   
 
 <div id="banner" class="banner" parallax=true
-     style="background: url('https://kcide.asia/PicGo/20250521153237608.jpeg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/beijingtu/3b619ed988f4493bada3aee66bbacae2.jpeg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
@@ -310,42 +314,42 @@
 <blockquote>
 <p>方式一：<br>            #{} ：告诉 MyBatis 创建一个预编译语句（PreparedStatement）参数，在 JDBC 中，这样的一个参数在SQL 中会由一个“?”来标识，并被传递到一个新的预处理语句中<br>            但order by&#x2F;group by、like模糊查询、in等是不能使用#{}进行sql语句的使用<br>方式二：<br>            ${}： 仅仅是纯粹的 string 替换，在动态 SQL 解析阶段将会进行变量替换，直接替换字符串，会导致SQL注入产生。<br>    因此，我们在代码审计阶段进行SQL注入漏洞挖掘，应关注 xxxxMapper.xml 中使用 ${} 拼接SQL的地方，全局搜索关键字符。</p>
 </blockquote>
-<h4 id="3-1-1-分析-NewBeeMallGoodsMapper-xml-映射文件"><a href="#3-1-1-分析-NewBeeMallGoodsMapper-xml-映射文件" class="headerlink" title="3.1.1 分析 NewBeeMallGoodsMapper.xml 映射文件"></a>3.1.1 分析 NewBeeMallGoodsMapper.xml 映射文件</h4><p><img src="/./img/Snipaste_2025-06-14_21-09-13.png" srcset="/img/loading.gif" lazyload></p>
+<h4 id="3-1-1-分析-NewBeeMallGoodsMapper-xml-映射文件"><a href="#3-1-1-分析-NewBeeMallGoodsMapper-xml-映射文件" class="headerlink" title="3.1.1 分析 NewBeeMallGoodsMapper.xml 映射文件"></a>3.1.1 分析 NewBeeMallGoodsMapper.xml 映射文件</h4><p><img src="/../img/Snipaste_2025-06-14_21-09-13.png" srcset="/img/loading.gif" lazyload></p>
 <p>发现了有四处使用了${ } 拼接sql语句的地方。</p>
 <p>从第一个开始看，双击进去，发现漏洞点</p>
-<p><img src="/./img/Snipaste_2025-06-14_21-11-54.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-14_21-11-54.png" srcset="/img/loading.gif" lazyload></p>
 <figure class="highlight pgsql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs pgsql">&lt;<span class="hljs-keyword">if</span> test=&quot;goodsName!=null and goodsName!=&#x27;&#x27;&quot;&gt;<br>条件判断:仅当 goodsName 既不为 <span class="hljs-keyword">null</span> 也不为空字符串时，才会在 <span class="hljs-keyword">SQL</span> 中添加该条件<br><br><span class="hljs-keyword">and</span> goods_name <span class="hljs-keyword">like</span> CONCAT(<span class="hljs-string">&#x27;%&#x27;</span>,<span class="hljs-string">&#x27;$&#123;goodsName&#125;&#x27;</span>,<span class="hljs-string">&#x27;%&#x27;</span>)<br>使用 <span class="hljs-keyword">SQL</span> 的 CONCAT 函数拼接通配符 %，实现模糊匹配。例如：<br>若 goodsName 为 &quot;手机&quot;，则拼接后的条件为 <span class="hljs-keyword">like</span> <span class="hljs-string">&#x27;%手机%&#x27;</span>，可匹配包含 &quot;手机&quot; 的任意字符串<br></code></pre></td></tr></table></figure>
 
 <h4 id="3-1-2-逆向追踪到映射接口"><a href="#3-1-2-逆向追踪到映射接口" class="headerlink" title="3.1.2 逆向追踪到映射接口"></a>3.1.2 逆向追踪到映射接口</h4><p>可以使用Free Mybatis plugin插件（点击左侧箭头），也可以全局搜索对应的ID值，这里使用的市插件的形式。</p>
-<p><img src="/./img/Snipaste_2025-06-14_21-28-04.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-14_21-28-04.png" srcset="/img/loading.gif" lazyload></p>
 <p>在 Mybatis 中 XXXMapper.xml 和 XXXMapper.java 的作用:</p>
 <figure class="highlight crmsh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs crmsh">XXXMapper.xml:<br>	这是映射器（Mapper）文件，用于定义 SQL 查询语句和映射关系。它包含了各种 SQL 语句和对应的参数映射、结果映射等配置信息。 xxxmapper.<span class="hljs-keyword">xml</span> <span class="hljs-title">文件中的 SQL</span> 语句可以通过命名空间和标识符来唯一标识，并与 Java 代码中的对应映射器接口关联起来。这个文件通常是使用 <span class="hljs-keyword">XML</span> <span class="hljs-title">格式编写的。</span><br><span class="hljs-title"></span><br><span class="hljs-title">XXXMapper</span>.java:<br>	这是映射器接口，用于定义数据访问的方法。映射器接口中的方法通常对应于xxxmapper.<span class="hljs-keyword">xml</span> <span class="hljs-title">文件中定义的 SQL</span> 查询语句。通过映射器接口，Java 代码可以调用数据库操作，而不需要直接编写和管理 SQL 查询语句。MyBatis 会在运行时自动实现这些接口的具体实现。映射器接口通常使用 Java 接口的形式编写。<br></code></pre></td></tr></table></figure>
 
 <p>进入 NewBeeMallGoodsService 文件中</p>
-<h4 id="3-1-3-继续逆向追踪-，查看谁调用了-getNewBeeMallGoodsPage-方法："><a href="#3-1-3-继续逆向追踪-，查看谁调用了-getNewBeeMallGoodsPage-方法：" class="headerlink" title="3.1.3 继续逆向追踪 ，查看谁调用了  getNewBeeMallGoodsPage 方法："></a>3.1.3 继续逆向追踪 ，查看谁调用了  getNewBeeMallGoodsPage 方法：</h4><p><img src="/./img/Snipaste_2025-06-14_21-25-41.png" srcset="/img/loading.gif" lazyload></p>
+<h4 id="3-1-3-继续逆向追踪-，查看谁调用了-getNewBeeMallGoodsPage-方法："><a href="#3-1-3-继续逆向追踪-，查看谁调用了-getNewBeeMallGoodsPage-方法：" class="headerlink" title="3.1.3 继续逆向追踪 ，查看谁调用了  getNewBeeMallGoodsPage 方法："></a>3.1.3 继续逆向追踪 ，查看谁调用了  getNewBeeMallGoodsPage 方法：</h4><p><img src="/../img/Snipaste_2025-06-14_21-25-41.png" srcset="/img/loading.gif" lazyload></p>
 <h4 id="3-1-4-分析-NewBeeMallGoodsController-中list的代码"><a href="#3-1-4-分析-NewBeeMallGoodsController-中list的代码" class="headerlink" title="3.1.4 分析 NewBeeMallGoodsController 中list的代码"></a>3.1.4 分析 NewBeeMallGoodsController 中list的代码</h4><p>首先，点击第 134 行中 pageUtil，该参数来自第 133 行，通过 PageQueryUtil 类创建一个 pageUtil 对象，传入 params 作为参数。PageQueryUtil 是作者自定义的工具类，是用于处理分页相关的操作。</p>
 <p>然后，点击 133 行中 params，可以看到该参数来自第 129 行，是一个 Map 对象，可以简单理解为它需要从请求中获取参数。</p>
 <p>最后，整理代码信息可以的到接口路径为 &#x2F;goods&#x2F;list ，请求为 GET 方法，是个列表功能，根据代码路径来看应该是后台功能，这么看来我们找到了漏洞前端功能点。</p>
 <p>有时 SQL 注入防范代码会在过滤器和拦截器中体现，但查看该项目时，并没有发现相关防护代码</p>
-<h4 id="3-1-5-漏洞验证："><a href="#3-1-5-漏洞验证：" class="headerlink" title="3.1.5 漏洞验证："></a>3.1.5 漏洞验证：</h4><p><img src="/./img/Snipaste_2025-06-14_21-40-22.png" srcset="/img/loading.gif" lazyload></p>
+<h4 id="3-1-5-漏洞验证："><a href="#3-1-5-漏洞验证：" class="headerlink" title="3.1.5 漏洞验证："></a>3.1.5 漏洞验证：</h4><p><img src="/../img/Snipaste_2025-06-14_21-40-22.png" srcset="/img/loading.gif" lazyload></p>
 <p>把抓取到的请求包放到demo文件中，使用sqlmap的-r参数进行验证</p>
-<p><img src="/./img/Snipaste_2025-06-14_21-45-11.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-14_21-45-11.png" srcset="/img/loading.gif" lazyload></p>
 <h3 id="3-2-前台越权漏洞验证"><a href="#3-2-前台越权漏洞验证" class="headerlink" title="3.2 前台越权漏洞验证"></a>3.2 前台越权漏洞验证</h3><p>注册两个用户</p>
 <p>A用户：先进行修改，并进行抓包，发现userId是9</p>
-<p><img src="/./img/Snipaste_2025-06-14_22-09-00.png" srcset="/img/loading.gif" lazyload></p>
-<p><img src="/./img/Snipaste_2025-06-14_22-11-25.png" srcset="/img/loading.gif" lazyload></p>
-<p>B用户：在进行修改，抓包时发现userId是12 ，进行改包改为userId&#x3D;9 ，且地址改为天津<br><img src="/./img/Snipaste_2025-06-14_22-10-21.png" srcset="/img/loading.gif" lazyload></p>
-<p><img src="/./img/Snipaste_2025-06-14_22-13-40.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-14_22-09-00.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-14_22-11-25.png" srcset="/img/loading.gif" lazyload></p>
+<p>B用户：在进行修改，抓包时发现userId是12 ，进行改包改为userId&#x3D;9 ，且地址改为天津<br><img src="/../img/Snipaste_2025-06-14_22-10-21.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-14_22-13-40.png" srcset="/img/loading.gif" lazyload></p>
 <p>在登录到A用户时，发现数据被更改成功了</p>
 <p>在代码中全局搜索接口 &#x2F;personal&#x2F;updateInfo （请求包中的路径）</p>
-<p><img src="/./img/Snipaste_2025-06-14_22-17-32.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-14_22-17-32.png" srcset="/img/loading.gif" lazyload></p>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs java">    <span class="hljs-meta">@PostMapping(&quot;/personal/updateInfo&quot;)</span><br>    <span class="hljs-meta">@ResponseBody</span><br>    <span class="hljs-keyword">public</span> Result <span class="hljs-title function_">updateInfo</span><span class="hljs-params">(<span class="hljs-meta">@RequestBody</span> MallUser mallUser, HttpSession httpSession)</span> &#123;<br>        <span class="hljs-type">NewBeeMallUserVO</span> <span class="hljs-variable">mallUserTemp</span> <span class="hljs-operator">=</span> newBeeMallUserService.updateUserInfo(mallUser,httpSession);<br>        <span class="hljs-keyword">if</span> (mallUserTemp == <span class="hljs-literal">null</span>) &#123;<br>            <span class="hljs-type">Result</span> <span class="hljs-variable">result</span> <span class="hljs-operator">=</span> ResultGenerator.genFailResult(<span class="hljs-string">&quot;修改失败&quot;</span>);<br>            <span class="hljs-keyword">return</span> result;<br>        &#125; <span class="hljs-keyword">else</span> &#123;<br>            <span class="hljs-comment">//返回成功</span><br>            <span class="hljs-type">Result</span> <span class="hljs-variable">result</span> <span class="hljs-operator">=</span> ResultGenerator.genSuccessResult();<br>            <span class="hljs-keyword">return</span> result;<br>        &#125;<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
 
 <p>**第一步：**分析第 116 行，通过方法名也可以看出这是更新用户信息的方法，其中传入了 mallUser 和 httpSession 参数，而这两个参数来自用户， MallUser mallUser 表示要更新的用户对象，也就是接受用户信息的实体类， HttpSession httpSession 表示当前会话的 HttpSession 对象。</p>
 <p>跟进 MallUser 查看，主要定义了以下内容，其中有个 userId</p>
-<p><img src="/./img/Snipaste_2025-06-14_22-51-52.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-14_22-51-52.png" srcset="/img/loading.gif" lazyload></p>
 <p>**第二步：**返回到 PersonalController 层，Ctrl 加鼠标左键点击第 116 行的updateUserInfo 跟进该方法，最终跳转到了 NewBeeMallUserService 层</p>
-<p><img src="/./img/Snipaste_2025-06-14_22-52-58.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-14_22-52-58.png" srcset="/img/loading.gif" lazyload></p>
 <p>击左侧按钮，进行跟进到 NewBeeMallUserServiceImpl 层，updateUserInfo 方法具体代码如下：</p>
 <figure class="highlight pf"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><code class="hljs pf">@Override<br>public NewBeeM<span class="hljs-literal">all</span>UserVO updateUserInfo(M<span class="hljs-literal">all</span>User mallUser, HttpSession httpSession) &#123;<br>    M<span class="hljs-literal">all</span>User <span class="hljs-keyword">user</span> = mallUserMapper.selectByPrimaryKey(mallUser.getUserId());<br>    if (<span class="hljs-keyword">user</span> != null) &#123;<br>        <span class="hljs-keyword">user</span>.<span class="hljs-built_in">set</span>NickName(mallUser.getNickName());<br>        <span class="hljs-keyword">user</span>.<span class="hljs-built_in">set</span>Address(mallUser.getAddress());<br>        <span class="hljs-keyword">user</span>.<span class="hljs-built_in">set</span>IntroduceSign(mallUser.getIntroduceSign());<br>        if (mallUserMapper.updateByPrimaryKeySelective(<span class="hljs-keyword">user</span>) &gt; <span class="hljs-number">0</span>) &#123;<br>            NewBeeM<span class="hljs-literal">all</span>UserVO newBeeM<span class="hljs-literal">all</span>UserVO = new NewBeeM<span class="hljs-literal">all</span>UserVO();<br>            <span class="hljs-keyword">user</span> = mallUserMapper.selectByPrimaryKey(mallUser.getUserId());<br>            BeanUtil.copyProperties(<span class="hljs-keyword">user</span>, newBeeM<span class="hljs-literal">all</span>UserVO);<br>            httpSession.<span class="hljs-built_in">set</span>Attribute(Constants.MALL_USER_SESSION_KEY, newBeeM<span class="hljs-literal">all</span>UserVO);<br>            return newBeeM<span class="hljs-literal">all</span>UserVO;<br>        &#125;<br>    &#125;<br>    return null;<br>&#125;<br></code></pre></td></tr></table></figure>
 
@@ -360,7 +364,7 @@
 <p>**第四步：**整个流程我们追踪完了，总得来说，就是通过传入的 userId 获取用户信息后进行信息更新操作。整个流程没有任何权限校验，没有判断 userId 所属关系，进而造成了越权漏洞。</p>
 <h4 id="3-3后台权限绕过漏洞代码审计"><a href="#3-3后台权限绕过漏洞代码审计" class="headerlink" title="3.3后台权限绕过漏洞代码审计"></a>3.3后台权限绕过漏洞代码审计</h4><p>发现后台系统身份验证拦截器 AdminLoginInterceptor.java 存在权限绕过漏洞</p>
 <p>洞代码位于： src&#x2F;main&#x2F;java&#x2F;ltd&#x2F;newbee&#x2F;mall&#x2F;interceptor&#x2F;AdminLoginInterceptor.java</p>
-<p><img src="/./img/Snipaste_2025-06-14_23-19-40.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-14_23-19-40.png" srcset="/img/loading.gif" lazyload></p>
 <p>漏洞主要发生于第 23 行和第 24 行，下面我们分析下漏洞成因。</p>
 <p>首**先，**关键点是第 23 行，使用了 request.getRequestURI() 方法获取路径。如果使用该方法获取的路径进行权限判断是极易出现权限绕过漏洞的。简单来说， getRequestURI 方法返回的路径是未经过服务器端处理的原始路径，可能包含特殊字符或路径跳转，从而绕过服务器端的安全控制。</p>
 <p>**其次，**第 24 行使用了 uri.startsWith(“&#x2F;admin”) 判断 Uri 路径中是否以 &#x2F;admin 开头，以及获取并判断Session 中的 loginUser 属性是否为 null，两个条件 &amp;&amp; 在一起结果为 True 的话进入条件代码，提示需要登录并跳转到后台登录页面中。</p>
@@ -368,14 +372,14 @@
 <p>**最终，**构造结构路径为 &#x2F;;&#x2F;admin&#x2F;test 或 &#x2F;&#x2F;&#x2F;admin&#x2F;test ，这样路径就不是以 &#x2F;admin 开头了，并且该路径不会影响结构访问，实现了权限绕过</p>
 <h5 id="绕过技巧："><a href="#绕过技巧：" class="headerlink" title="绕过技巧："></a>绕过技巧：</h5><p>分号绕过  多&#x2F;绕过 编码绕过admi%6e 等</p>
 <p><a target="_blank" rel="noopener" href="https://www.cnblogs.com/nice0e3/p/14801884.html">https://www.cnblogs.com/nice0e3/p/14801884.html</a></p>
-<h6 id="复现步骤一："><a href="#复现步骤一：" class="headerlink" title="复现步骤一："></a>复现步骤一：</h6><p><img src="/./img/Snipaste_2025-06-14_23-27-43.png" srcset="/img/loading.gif" lazyload></p>
-<h6 id="复现步骤二："><a href="#复现步骤二：" class="headerlink" title="复现步骤二："></a>复现步骤二：</h6><p><img src="/./img/Snipaste_2025-06-14_23-29-00.png" srcset="/img/loading.gif" lazyload></p>
+<h6 id="复现步骤一："><a href="#复现步骤一：" class="headerlink" title="复现步骤一："></a>复现步骤一：</h6><p><img src="/../img/Snipaste_2025-06-14_23-27-43.png" srcset="/img/loading.gif" lazyload></p>
+<h6 id="复现步骤二："><a href="#复现步骤二：" class="headerlink" title="复现步骤二："></a>复现步骤二：</h6><p><img src="/../img/Snipaste_2025-06-14_23-29-00.png" srcset="/img/loading.gif" lazyload></p>
 <h6 id="复现步骤三："><a href="#复现步骤三：" class="headerlink" title="复现步骤三："></a>复现步骤三：</h6><p>绕过1：分号绕过</p>
-<p><img src="/./img/Snipaste_2025-06-14_23-29-50.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-14_23-29-50.png" srcset="/img/loading.gif" lazyload></p>
 <p>绕过2：多斜线绕过：</p>
-<p><img src="/./img/Snipaste_2025-06-14_23-30-27.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-14_23-30-27.png" srcset="/img/loading.gif" lazyload></p>
 <p>绕过3：编码绕过</p>
-<p><img src="/./img/Snipaste_2025-06-14_23-31-54.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-14_23-31-54.png" srcset="/img/loading.gif" lazyload></p>
 
                 
               </div>
@@ -582,7 +586,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>XCDH</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <div class="site-stat"> <span>全站累计约 <b>192.9</b>k 字（≈<b>192,932</b> 字）</span> </div> <div class="site-copyright"> Copyright © 2025-<span id="site-year">2026</span> <b>XCDH</b> Blog </div> <div class="site-powered"> Powered by <a href="https://hexo.io" target="_blank" rel="nofollow noopener">Hexo</a> &amp; <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener">Fluid</a> </div> <div class="site-stat"> <span>本站已安全运行：<b id="site-uptime" data-start="2025-05-21T00:00:00+08:00">--</b></span> </div> <style> .site-stat, .site-copyright, .site-powered { line-height: 1.9; } .site-stat b, .site-copyright b { font-weight: 600; } #site-uptime { font-variant-numeric: tabular-nums; letter-spacing: .02em; } </style> <script> (function () { var yearEl = document.getElementById("site-year"); if (yearEl) { yearEl.textContent = new Date().getFullYear(); } var el = document.getElementById("site-uptime"); if (!el) { return; } var start = new Date(el.getAttribute("data-start")).getTime(); function pad(n) { return n < 10 ? "0" + n : "" + n; } function tick() { var t = Date.now() - start; if (t < 0) { t = 0; } var d = Math.floor(t / 86400000); var h = Math.floor((t % 86400000) / 3600000); var m = Math.floor((t % 3600000) / 60000); var s = Math.floor((t % 60000) / 1000); el.textContent = d + "天" + pad(h) + "小时" + pad(m) + "分" + pad(s) + "秒"; } tick(); setInterval(tick, 1000); })(); </script> 
     </div>
   
   

@@ -28,7 +28,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="http://example.com/img/Snipaste_2025-06-10_10-55-01.png">
 <meta property="article:published_time" content="2025-06-09T01:04:57.000Z">
-<meta property="article:modified_time" content="2025-06-10T06:00:55.046Z">
+<meta property="article:modified_time" content="2026-12-01T12:48:06.786Z">
 <meta property="article:author" content="John Doe">
 <meta property="article:tag" content="Java">
 <meta name="twitter:card" content="summary_large_image">
@@ -68,6 +68,10 @@
     <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
   
 
+
+
+  
+<link rel="stylesheet" href="/css/code-window.css">
 
 
 
@@ -196,7 +200,7 @@
   
 
 <div id="banner" class="banner" parallax=true
-     style="background: url('https://kcide.asia/PicGo/20250521153237608.jpeg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/beijingtu/3b619ed988f4493bada3aee66bbacae2.jpeg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
@@ -408,7 +412,7 @@
 <p>改为POST，修改<strong>Content-Type</strong>值为：text&#x2F;xml，并在请求体中加上paylod,可以读取本地文件</p>
 <figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-meta">&lt;?xml version=<span class="hljs-string">&quot;1.0&quot;</span>?&gt;</span><br><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">root</span> [</span><br><span class="hljs-meta"><span class="hljs-meta">&lt;!ENTITY <span class="hljs-keyword">file</span> <span class="hljs-keyword">SYSTEM</span> <span class="hljs-string">&quot;file:///D:/abc/demo.txt&quot;</span>&gt;</span></span><br><span class="hljs-meta">]&gt;</span><br><span class="hljs-tag">&lt;<span class="hljs-name">root</span>&gt;</span><br><span class="hljs-symbol">&amp;file;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">root</span>&gt;</span><br></code></pre></td></tr></table></figure>
 
-<p><img src="/./img/Snipaste_2025-06-10_10-55-01.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-10_10-55-01.png" srcset="/img/loading.gif" lazyload></p>
 <h3 id="XXE-漏洞审计函数"><a href="#XXE-漏洞审计函数" class="headerlink" title="XXE 漏洞审计函数"></a><strong>XXE</strong> <strong>漏洞审计函数</strong></h3><figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br></pre></td><td class="code"><pre><code class="hljs stylus">XMLReaderFactory<br>createXMLReader<br>SAXBuilder<br>SAXReader<br>SAXParserFactory<br>newSAXParser<br>Digester<br>DocumentBuilderFactory<br>DocumentBuilder<br>XMLReader<br>DocumentHelper<br>XMLStreamReader<br>SAXParser<br>SAXSource<br>TransformerFactory<br>SAXTransformerFactory<br>SchemaFactory<br>Unmarshaller<br>XPathExpression<br>javax<span class="hljs-selector-class">.xml</span><span class="hljs-selector-class">.parsers</span><span class="hljs-selector-class">.DocumentBuilder</span><br>javax<span class="hljs-selector-class">.xml</span><span class="hljs-selector-class">.parsers</span><span class="hljs-selector-class">.DocumentBuilderFactory</span><br>javax<span class="hljs-selector-class">.xml</span><span class="hljs-selector-class">.stream</span><span class="hljs-selector-class">.XMLStreamReader</span><br>javax<span class="hljs-selector-class">.xml</span><span class="hljs-selector-class">.stream</span><span class="hljs-selector-class">.XMLInputFactory</span><br>org<span class="hljs-selector-class">.jdom</span><span class="hljs-selector-class">.input</span><span class="hljs-selector-class">.SAXBuilder</span><br>org<span class="hljs-selector-class">.jdom2</span><span class="hljs-selector-class">.input</span><span class="hljs-selector-class">.SAXBuilder</span><br>org<span class="hljs-selector-class">.jdom</span><span class="hljs-selector-class">.output</span><span class="hljs-selector-class">.XMLOutputter</span><br>oracle<span class="hljs-selector-class">.xml</span><span class="hljs-selector-class">.parser</span><span class="hljs-selector-class">.v2</span><span class="hljs-selector-class">.XMLParser</span><br>javax<span class="hljs-selector-class">.xml</span><span class="hljs-selector-class">.parsers</span><span class="hljs-selector-class">.SAXParser</span><br>org<span class="hljs-selector-class">.dom4j</span><span class="hljs-selector-class">.io</span><span class="hljs-selector-class">.SAXReader</span><br>org<span class="hljs-selector-class">.dom4j</span><span class="hljs-selector-class">.DocumentHelper</span><br>org<span class="hljs-selector-class">.xml</span><span class="hljs-selector-class">.sax</span><span class="hljs-selector-class">.XMLReader</span><br>javax<span class="hljs-selector-class">.xml</span><span class="hljs-selector-class">.transform</span><span class="hljs-selector-class">.sax</span><span class="hljs-selector-class">.SAXSource</span><br>javax<span class="hljs-selector-class">.xml</span><span class="hljs-selector-class">.transform</span><span class="hljs-selector-class">.TransformerFactory</span><br>javax<span class="hljs-selector-class">.xml</span><span class="hljs-selector-class">.transform</span><span class="hljs-selector-class">.sax</span><span class="hljs-selector-class">.SAXTransformerFactory</span><br>javax<span class="hljs-selector-class">.xml</span><span class="hljs-selector-class">.validation</span><span class="hljs-selector-class">.SchemaFactory</span><br>javax<span class="hljs-selector-class">.xml</span><span class="hljs-selector-class">.validation</span><span class="hljs-selector-class">.Validator</span><br>javax<span class="hljs-selector-class">.xml</span><span class="hljs-selector-class">.bind</span><span class="hljs-selector-class">.Unmarshaller</span><br>javax<span class="hljs-selector-class">.xml</span><span class="hljs-selector-class">.xpath</span><span class="hljs-selector-class">.XPathExpression</span><br>java<span class="hljs-selector-class">.beans</span>.XMLDecoder<br></code></pre></td></tr></table></figure>
 
 
@@ -627,7 +631,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>XCDH</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <div class="site-stat"> <span>全站累计约 <b>192.9</b>k 字（≈<b>192,932</b> 字）</span> </div> <div class="site-copyright"> Copyright © 2025-<span id="site-year">2026</span> <b>XCDH</b> Blog </div> <div class="site-powered"> Powered by <a href="https://hexo.io" target="_blank" rel="nofollow noopener">Hexo</a> &amp; <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener">Fluid</a> </div> <div class="site-stat"> <span>本站已安全运行：<b id="site-uptime" data-start="2025-05-21T00:00:00+08:00">--</b></span> </div> <style> .site-stat, .site-copyright, .site-powered { line-height: 1.9; } .site-stat b, .site-copyright b { font-weight: 600; } #site-uptime { font-variant-numeric: tabular-nums; letter-spacing: .02em; } </style> <script> (function () { var yearEl = document.getElementById("site-year"); if (yearEl) { yearEl.textContent = new Date().getFullYear(); } var el = document.getElementById("site-uptime"); if (!el) { return; } var start = new Date(el.getAttribute("data-start")).getTime(); function pad(n) { return n < 10 ? "0" + n : "" + n; } function tick() { var t = Date.now() - start; if (t < 0) { t = 0; } var d = Math.floor(t / 86400000); var h = Math.floor((t % 86400000) / 3600000); var m = Math.floor((t % 3600000) / 60000); var s = Math.floor((t % 60000) / 1000); el.textContent = d + "天" + pad(h) + "小时" + pad(m) + "分" + pad(s) + "秒"; } tick(); setInterval(tick, 1000); })(); </script> 
     </div>
   
   

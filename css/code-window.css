@@ -1,0 +1,82 @@
+/*
+ * 代码块样式：仿 macOS 终端窗口
+ * - 顶部标题栏 + 红/黄/绿三个圆点
+ * - 左侧行号（去掉硬边框，弱化颜色）
+ * - 圆角、跟随 Fluid 的明暗模式
+ *
+ * 通过 _config.fluid.yml 的 custom_css: [/css/code-window.css] 加载
+ */
+
+:root {
+  --cw-bar-height: 2.15rem;
+  --cw-bar-bg: #e9ecef;
+  --cw-border: rgba(0, 0, 0, 0.08);
+  --cw-gutter: #9aa0a6;
+}
+
+[data-user-color-scheme="dark"] {
+  --cw-bar-bg: #21252b;
+  --cw-border: rgba(255, 255, 255, 0.08);
+  --cw-gutter: #6e7681;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-user-color-scheme]) {
+    --cw-bar-bg: #21252b;
+    --cw-border: rgba(255, 255, 255, 0.08);
+    --cw-gutter: #6e7681;
+  }
+}
+
+/* 窗口本体：顶部留出标题栏高度，圆点画在 padding 区域里 */
+figure.highlight {
+  position: relative;
+  margin: 1.2rem 0;
+  padding-top: var(--cw-bar-height);
+  border: 1px solid var(--cw-border);
+  border-radius: 10px;
+  background-color: var(--cw-bar-bg);
+  background-image:
+    radial-gradient(circle at 1.05rem 1.075rem, #ff5f57 0 0.3rem, rgba(0, 0, 0, 0) 0.31rem),
+    radial-gradient(circle at 2.15rem 1.075rem, #febc2e 0 0.3rem, rgba(0, 0, 0, 0) 0.31rem),
+    radial-gradient(circle at 3.25rem 1.075rem, #28c840 0 0.3rem, rgba(0, 0, 0, 0) 0.31rem);
+  background-repeat: no-repeat;
+  overflow: auto;
+}
+
+/* 内部表格跟随圆角，避免下方直角盖住窗口圆角 */
+figure.highlight table {
+  margin: 0;
+  border: 0;
+  border-radius: 0 0 9px 9px;
+}
+
+figure.highlight td,
+figure.highlight tr {
+  border: 0;
+}
+
+/* 行号：去掉右侧竖线，颜色弱化，和正文留出间距 */
+figure.highlight td.gutter {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+figure.highlight td.gutter pre {
+  border-right: 0;
+  padding: 0 0.9rem;
+}
+
+figure.highlight td.gutter pre span.line {
+  color: var(--cw-gutter);
+}
+
+figure.highlight td.code > pre {
+  border-radius: 0 0 9px 0;
+}
+
+/* 顶部标题栏与代码区之间的细分隔线 */
+figure.highlight table {
+  border-top: 1px solid var(--cw-border);
+}

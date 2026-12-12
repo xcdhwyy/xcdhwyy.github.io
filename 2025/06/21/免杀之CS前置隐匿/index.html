@@ -34,7 +34,7 @@
 <meta property="og:image" content="http://example.com/img/Snipaste_2025-06-22_11-30-32.png">
 <meta property="og:image" content="http://example.com/img/Snipaste_2025-06-22_11-33-24.png">
 <meta property="article:published_time" content="2025-06-21T13:05:32.000Z">
-<meta property="article:modified_time" content="2025-06-22T03:44:12.864Z">
+<meta property="article:modified_time" content="2026-12-01T12:48:06.806Z">
 <meta property="article:author" content="John Doe">
 <meta property="article:tag" content="免杀">
 <meta name="twitter:card" content="summary_large_image">
@@ -74,6 +74,10 @@
     <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
   
 
+
+
+  
+<link rel="stylesheet" href="/css/code-window.css">
 
 
 
@@ -202,7 +206,7 @@
   
 
 <div id="banner" class="banner" parallax=true
-     style="background: url('https://kcide.asia/PicGo/20250521153237608.jpeg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/beijingtu/3b619ed988f4493bada3aee66bbacae2.jpeg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
@@ -290,7 +294,7 @@
                 
                 <h2 id="一-工具地址："><a href="#一-工具地址：" class="headerlink" title="一. 工具地址："></a>一. 工具地址：</h2><figure class="highlight awk"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs awk">https:<span class="hljs-regexp">//gi</span>thub.com<span class="hljs-regexp">/wikiZ/</span>RedGuard/<br></code></pre></td></tr></table></figure>
 
-<h2 id="二-工具介绍："><a href="#二-工具介绍：" class="headerlink" title="二. 工具介绍："></a>二. 工具介绍：</h2><p><img src="/./img/Snipaste_2025-06-21_21-10-48.png" srcset="/img/loading.gif" lazyload></p>
+<h2 id="二-工具介绍："><a href="#二-工具介绍：" class="headerlink" title="二. 工具介绍："></a>二. 工具介绍：</h2><p><img src="/../img/Snipaste_2025-06-21_21-10-48.png" srcset="/img/loading.gif" lazyload></p>
 <h2 id="三-工具的使用："><a href="#三-工具的使用：" class="headerlink" title="三. 工具的使用："></a>三. 工具的使用：</h2><h4 id="3-1-运行服务端的cs"><a href="#3-1-运行服务端的cs" class="headerlink" title="3.1 运行服务端的cs"></a>3.1 运行服务端的cs</h4><figure class="highlight 1c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs 1c">──<span class="hljs-punctuation">(</span>root㉿kali<span class="hljs-punctuation">)</span><br>└─<span class="hljs-meta"># ./teamserver 192.168.144.128  admin123 jquery-c2.4.5-jx.profile</span><br></code></pre></td></tr></table></figure>
 
 <h4 id="3-2-RedGuard-64-运行"><a href="#3-2-RedGuard-64-运行" class="headerlink" title="3.2 RedGuard_64 运行"></a>3.2 RedGuard_64 运行</h4><p>反向代理服务器上, 也就是RedGuard运行的机器, 运行RedGuard（第一次运行会生成配置文件， 再次运行RedGuard_64）</p>
@@ -298,21 +302,21 @@
 
 <h4 id="3-3-打开客户端创建监听器-HTTPS-和-HTTP是一样的"><a href="#3-3-打开客户端创建监听器-HTTPS-和-HTTP是一样的" class="headerlink" title="3.3 打开客户端创建监听器 (HTTPS 和 HTTP是一样的)"></a>3.3 打开客户端创建监听器 (HTTPS 和 HTTP是一样的)</h4><figure class="highlight armasm"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs armasm"><span class="hljs-symbol">HTTP</span> 地址和HTTP 地址（Stager）都填写反向代理服务器的<span class="hljs-built_in">ip</span>(RedGuard_64)<br><span class="hljs-symbol">HTTP</span>端口（上线）填写反向代理服务监听的端口<br><span class="hljs-symbol">HTTP</span>端口（监听）填写Beacons与<span class="hljs-built_in">C2</span>服务器通信的端口<br><span class="hljs-symbol">HTTP</span> Host头 填写反向代理中设置的host头<br></code></pre></td></tr></table></figure>
 
-<p><img src="/./img/Snipaste_2025-06-22_11-06-48.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-22_11-06-48.png" srcset="/img/loading.gif" lazyload></p>
 <h4 id="3-4-然后保存监听器"><a href="#3-4-然后保存监听器" class="headerlink" title="3.4 然后保存监听器"></a>3.4 然后保存监听器</h4><p>修改配置文件 .RedGuard_CobaltStrike.ini   (热加载，修改及生效！)</p>
 <figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs ini"><span class="hljs-attr">HostTarget</span> = &#123;<span class="hljs-string">&quot;360.net&quot;</span>:<span class="hljs-string">&quot;http://192.168.144.189:80&quot;</span>,<span class="hljs-string">&quot;360.com&quot;</span>:<span class="hljs-string">&quot;https://192.168.144.189:4433&quot;</span>&#125;<br><span class="hljs-comment"># http://192.168.144.189:80 为beacon的通信地址, cs服务端监听的地址</span><br></code></pre></td></tr></table></figure>
 
-<p><img src="/./img/Snipaste_2025-06-22_11-23-00.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-22_11-23-00.png" srcset="/img/loading.gif" lazyload></p>
 <p>成功上线：</p>
-<p><img src="/./img/Snipaste_2025-06-22_11-25-18.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-22_11-25-18.png" srcset="/img/loading.gif" lazyload></p>
 <h2 id="流量走向："><a href="#流量走向：" class="headerlink" title="流量走向："></a>流量走向：</h2><p>当受害者机器运行样本之后, 访问反向代理服务器的地址 <a target="_blank" rel="noopener" href="http://192.168.144.189/">http://192.168.144.189:80</a>, 然后反向代理服务器根据配置文件转发到<a target="_blank" rel="noopener" href="http://192.168.144.128:8080/">http://192.168.144.128:8080</a> cs服务端和beacon的通信地址, 然后上线cs</p>
-<p><img src="/./img/Snipaste_2025-06-22_11-28-26.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-22_11-28-26.png" srcset="/img/loading.gif" lazyload></p>
 <h4 id="这样有什么好处"><a href="#这样有什么好处" class="headerlink" title="这样有什么好处?"></a>这样有什么好处?</h4><p>隐藏真正cs服务端的真实ip地址, 样本所在机器的通信流量只有反向代理服务器的</p>
 <figure class="highlight stata"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs stata">netstat -<span class="hljs-keyword">ano</span>|findstr 192.168.144.128    <span class="hljs-comment">//查不到cs服务器的IP</span><br>netstat -<span class="hljs-keyword">ano</span>|findstr 192.168.144.189    <span class="hljs-comment">//只能查到CS代理的IP</span><br></code></pre></td></tr></table></figure>
 
-<p><img src="/./img/Snipaste_2025-06-22_11-30-32.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-22_11-30-32.png" srcset="/img/loading.gif" lazyload></p>
 <p>在加上我们配置了host头, 直接访问, 会跳转到360官网，溯源就不好进行了</p>
-<p><img src="/./img/Snipaste_2025-06-22_11-33-24.png" srcset="/img/loading.gif" lazyload></p>
+<p><img src="/../img/Snipaste_2025-06-22_11-33-24.png" srcset="/img/loading.gif" lazyload></p>
 <h2 id="补充："><a href="#补充：" class="headerlink" title="补充："></a>补充：</h2><p>公网的话需要进行安全组的释放！！！</p>
 <p>关于更多RedGuard用法：</p>
 <p><a target="_blank" rel="noopener" href="https://github.com/wikiZ/RedGuard/blob/main/doc/README_CN.md">https://github.com/wikiZ/RedGuard/blob/main/doc/README_CN.md</a></p>
@@ -526,7 +530,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>XCDH</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <div class="site-stat"> <span>全站累计约 <b>192.9</b>k 字（≈<b>192,932</b> 字）</span> </div> <div class="site-copyright"> Copyright © 2025-<span id="site-year">2026</span> <b>XCDH</b> Blog </div> <div class="site-powered"> Powered by <a href="https://hexo.io" target="_blank" rel="nofollow noopener">Hexo</a> &amp; <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener">Fluid</a> </div> <div class="site-stat"> <span>本站已安全运行：<b id="site-uptime" data-start="2025-05-21T00:00:00+08:00">--</b></span> </div> <style> .site-stat, .site-copyright, .site-powered { line-height: 1.9; } .site-stat b, .site-copyright b { font-weight: 600; } #site-uptime { font-variant-numeric: tabular-nums; letter-spacing: .02em; } </style> <script> (function () { var yearEl = document.getElementById("site-year"); if (yearEl) { yearEl.textContent = new Date().getFullYear(); } var el = document.getElementById("site-uptime"); if (!el) { return; } var start = new Date(el.getAttribute("data-start")).getTime(); function pad(n) { return n < 10 ? "0" + n : "" + n; } function tick() { var t = Date.now() - start; if (t < 0) { t = 0; } var d = Math.floor(t / 86400000); var h = Math.floor((t % 86400000) / 3600000); var m = Math.floor((t % 3600000) / 60000); var s = Math.floor((t % 60000) / 1000); el.textContent = d + "天" + pad(h) + "小时" + pad(m) + "分" + pad(s) + "秒"; } tick(); setInterval(tick, 1000); })(); </script> 
     </div>
   
   

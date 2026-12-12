@@ -27,7 +27,7 @@
 <meta property="og:description" content="常用参数：hydra -l welcome  -P bbb -t 4 -vV -e ns 192.168.212.109 ssh：	-l：指定用户 小写的L	-L：指定用户字典	-P: 指定密码字典	-I: 参数：强制 Hydra 不使用之前保存的会话文件，从头开始爆破。大写的i	-t: 指定 Hydra 在目标服务上同时执行的并发任务数量，默认为4	-V：详细信息	hydra -l ftpuse">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2025-05-22T02:04:28.000Z">
-<meta property="article:modified_time" content="2025-05-22T04:15:12.193Z">
+<meta property="article:modified_time" content="2026-12-01T12:48:06.800Z">
 <meta property="article:author" content="John Doe">
 <meta property="article:tag" content="工具使用kali">
 <meta name="twitter:card" content="summary_large_image">
@@ -66,6 +66,10 @@
     <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
   
 
+
+
+  
+<link rel="stylesheet" href="/css/code-window.css">
 
 
 
@@ -194,7 +198,7 @@
   
 
 <div id="banner" class="banner" parallax=true
-     style="background: url('https://kcide.asia/PicGo/20250521153237608.jpeg') no-repeat center center; background-size: cover;">
+     style="background: url('/img/beijingtu/3b619ed988f4493bada3aee66bbacae2.jpeg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
@@ -283,7 +287,7 @@
                 <h2 id="常用参数："><a href="#常用参数：" class="headerlink" title="常用参数："></a>常用参数：</h2><p>hydra -l welcome  -P bbb -t 4 -vV -e ns 192.168.212.109 ssh：<br>	-l：指定用户 小写的L<br>	-L：指定用户字典<br>	-P: 指定密码字典<br>	-I: 参数：强制 Hydra 不使用之前保存的会话文件，从头开始爆破。大写的i<br>	-t: 指定 Hydra 在目标服务上同时执行的并发任务数量，默认为4<br>	-V：详细信息<br>	hydra -l ftpuser -P &#x2F;usr&#x2F;share&#x2F;wordlists&#x2F;rockyou.txt -t 4 <a href="ftp://192.168.226.98/">ftp://192.168.226.98</a><br>	hydra -l welcome  -P &#x2F;usr&#x2F;share&#x2F;wordlists&#x2F;rockyou.txt -t 4 -V -I ssh:&#x2F;&#x2F;192.168.212.109</p>
 <p>hydra -l a7  -P &#x2F;usr&#x2F;share&#x2F;wordlists&#x2F;rockyou.txt -t 4 -V -I ssh:&#x2F;&#x2F;192.168.226.70</p>
 <p>hydra -l a7  -P &#x2F;usr&#x2F;share&#x2F;wordlists&#x2F;rockyou.txt -t 4 -V -I ssh:&#x2F;&#x2F;192.168.226.70 -e nsr<br>-e nsr: 选项里的 nsr 是 hydra 爆破时针对密码的一种扩展尝试策略标识。<br>    e 选项用于指定额外的密码尝试方式。<br>    n 代表尝试空密码；s 代表尝试使用与用户名相同的密码 ；r 代表尝试将用户名反转后的字符串作为密码 。<br>    所以 nsr 就是组合了这三种额外的密码尝试策略，即同时尝试空密码、与用户名相同的密码以及用户名反转后的密码。</p>
-<p>ssh <a href="mailto:&#114;&#x6f;&#x6f;&#x74;&#64;&#x31;&#57;&#x32;&#x2e;&#x31;&#x36;&#x38;&#46;&#x32;&#49;&#53;&#46;&#49;">root@192.168.215.1</a> -p 2222</p>
+<p>ssh <a href="mailto:&#114;&#x6f;&#111;&#116;&#64;&#49;&#57;&#x32;&#x2e;&#x31;&#x36;&#x38;&#x2e;&#x32;&#x31;&#x35;&#x2e;&#x31;">root@192.168.215.1</a> -p 2222</p>
 
                 
               </div>
@@ -488,7 +492,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>XCDH</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+       <div class="site-stat"> <span>全站累计约 <b>192.9</b>k 字（≈<b>192,932</b> 字）</span> </div> <div class="site-copyright"> Copyright © 2025-<span id="site-year">2026</span> <b>XCDH</b> Blog </div> <div class="site-powered"> Powered by <a href="https://hexo.io" target="_blank" rel="nofollow noopener">Hexo</a> &amp; <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener">Fluid</a> </div> <div class="site-stat"> <span>本站已安全运行：<b id="site-uptime" data-start="2025-05-21T00:00:00+08:00">--</b></span> </div> <style> .site-stat, .site-copyright, .site-powered { line-height: 1.9; } .site-stat b, .site-copyright b { font-weight: 600; } #site-uptime { font-variant-numeric: tabular-nums; letter-spacing: .02em; } </style> <script> (function () { var yearEl = document.getElementById("site-year"); if (yearEl) { yearEl.textContent = new Date().getFullYear(); } var el = document.getElementById("site-uptime"); if (!el) { return; } var start = new Date(el.getAttribute("data-start")).getTime(); function pad(n) { return n < 10 ? "0" + n : "" + n; } function tick() { var t = Date.now() - start; if (t < 0) { t = 0; } var d = Math.floor(t / 86400000); var h = Math.floor((t % 86400000) / 3600000); var m = Math.floor((t % 3600000) / 60000); var s = Math.floor((t % 60000) / 1000); el.textContent = d + "天" + pad(h) + "小时" + pad(m) + "分" + pad(s) + "秒"; } tick(); setInterval(tick, 1000); })(); </script> 
     </div>
   
   
