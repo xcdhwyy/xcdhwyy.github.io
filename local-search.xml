@@ -4,6 +4,33 @@
   
   
   <entry>
+    <title>元素的处理方式</title>
+    <link href="/2026/12/13/%E5%85%83%E7%B4%A0%E7%9A%84%E5%A4%84%E7%90%86%E6%96%B9%E5%BC%8F/"/>
+    <url>/2026/12/13/%E5%85%83%E7%B4%A0%E7%9A%84%E5%A4%84%E7%90%86%E6%96%B9%E5%BC%8F/</url>
+    
+    <content type="html"><![CDATA[<h2 id="环境"><a href="#环境" class="headerlink" title="环境"></a>环境</h2><!-- 系统 / 工具 / 目标 IP / 账号 --><p>hide: true  是隐藏文章的属性</p><h2 id="过程"><a href="#过程" class="headerlink" title="过程"></a>过程</h2><h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><!--检查清单：- 图片是否已放进 source/img/（粘贴即可，会自动落到这里）- 分类是否是已有分类，避免出现同名不同写的分类- 要不要在 [[00 XCDH 知识地图]] 的对应卡片里补一句说明-->]]></content>
+    
+    
+    <categories>
+      
+      <category>Web自动化</category>
+      
+    </categories>
+    
+    
+    <tags>
+      
+      <tag>Web自动化</tag>
+      
+      <tag>DrissionPage</tag>
+      
+    </tags>
+    
+  </entry>
+  
+  
+  
+  <entry>
     <title>CTF-Day1</title>
     <link href="/2026/12/01/CTF-Day1/"/>
     <url>/2026/12/01/CTF-Day1/</url>
