@@ -234,6 +234,69 @@
     <article class="col-12 col-md-12 mx-auto index-info">
       <h2 class="index-header">
         
+        <a href="/2025/05/24/Linux%E8%BF%9B%E7%A8%8B%E9%9A%90%E8%97%8F/" target="_self">
+          Linux进程隐藏
+        </a>
+      </h2>
+
+      
+      <a class="index-excerpt index-excerpt__noimg" href="/2025/05/24/Linux%E8%BF%9B%E7%A8%8B%E9%9A%90%E8%97%8F/" target="_self">
+        <div>
+          基础命令：通过mount bind将空目录挂载到进程在 /proc中的虚拟目录（如/proc/PID），遮蔽真实进程信息。 &#x2F;&#x2F;必须拥有 root 权限隐藏进程： 121.mkdir -p spoof/fd2.sudo mount -o bind spoof /proc/1196 (1196:PID)  清除隐藏，显示出来： 13.sudo umount /proc/1196;
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="2025-05-24 14:10" pubdate>
+              2025-05-24
+            </time>
+          </div>
+        
+        
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/Linux/" class="category-chain-item">Linux</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+          </div>
+        
+        
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            
+              <a href="/tags/Linux/">#Linux</a>
+            
+              <a href="/tags/%E7%BA%A2%E9%98%9F/">#红队</a>
+            
+          </div>
+        
+      </div>
+    </article>
+  </div>
+
+  <div class="row mx-auto index-card">
+    
+    
+    <article class="col-12 col-md-12 mx-auto index-info">
+      <h2 class="index-header">
+        
         <a href="/2025/05/23/SSTI%E6%BC%8F%E6%B4%9E/" target="_self">
           SSTI漏洞
         </a>
@@ -777,67 +840,6 @@
     </article>
   </div>
 
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/2025/05/22/gobuster%E5%B7%A5%E5%85%B7%E7%9A%84%E4%BD%BF%E7%94%A8/" target="_self">
-          gobuster工具的使用
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2025/05/22/gobuster%E5%B7%A5%E5%85%B7%E7%9A%84%E4%BD%BF%E7%94%A8/" target="_self">
-        <div>
-          kali安装命令：  sudo apt install gobuster    模式选择:   dir 经典目录暴力破解模式    dns DNS子域暴力破解模式   s3 枚举打开的 S3 存储桶并查找是否存在和存储桶列表   gcs 枚举打开的谷歌云存储桶   vhost 虚拟主机暴力破解模式（与DNS不同！）   fuzz 使用模糊测试模式。替换URL、Headers和请求体中的关键词FUZ
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2025-05-22 10:05" pubdate>
-              2025-05-22
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/%E5%B7%A5%E5%85%B7%E6%96%87%E6%A1%A3/" class="category-chain-item">工具文档</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8kali/">#工具使用kali</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
 
 
   <nav aria-label="navigation">
@@ -892,7 +894,7 @@
     <div class="footer-inner">
   
     <div class="footer-content">
-       <div class="site-stat"> <span>全站累计约 <b>193.6</b>k 字（≈<b>193,593</b> 字）</span> </div> <div class="site-copyright"> Copyright © 2025-<span id="site-year">2026</span> <b>XCDH</b> Blog </div> <div class="site-powered"> Powered by <a href="https://hexo.io" target="_blank" rel="nofollow noopener">Hexo</a> &amp; <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener">Fluid</a> </div> <div class="site-stat"> <span>本站已安全运行：<b id="site-uptime" data-start="2025-05-21T00:00:00+08:00">--</b></span> </div> <style> .site-stat, .site-copyright, .site-powered { line-height: 1.9; } .site-stat b, .site-copyright b { font-weight: 600; } #site-uptime { font-variant-numeric: tabular-nums; letter-spacing: .02em; } </style> <script> (function () { var yearEl = document.getElementById("site-year"); if (yearEl) { yearEl.textContent = new Date().getFullYear(); } var el = document.getElementById("site-uptime"); if (!el) { return; } var start = new Date(el.getAttribute("data-start")).getTime(); function pad(n) { return n < 10 ? "0" + n : "" + n; } function tick() { var t = Date.now() - start; if (t < 0) { t = 0; } var d = Math.floor(t / 86400000); var h = Math.floor((t % 86400000) / 3600000); var m = Math.floor((t % 3600000) / 60000); var s = Math.floor((t % 60000) / 1000); el.textContent = d + "天" + pad(h) + "小时" + pad(m) + "分" + pad(s) + "秒"; } tick(); setInterval(tick, 1000); })(); </script> 
+       <div class="site-stat"> <span>全站累计约 <b>194.4</b>k 字（≈<b>194,442</b> 字）</span> </div> <div class="site-copyright"> Copyright © 2025-<span id="site-year">2026</span> <b>XCDH</b> Blog </div> <div class="site-powered"> Powered by <a href="https://hexo.io" target="_blank" rel="nofollow noopener">Hexo</a> &amp; <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener">Fluid</a> </div> <div class="site-stat"> <span>本站已安全运行：<b id="site-uptime" data-start="2025-05-21T00:00:00+08:00">--</b></span> </div> <style> .site-stat, .site-copyright, .site-powered { line-height: 1.9; } .site-stat b, .site-copyright b { font-weight: 600; } #site-uptime { font-variant-numeric: tabular-nums; letter-spacing: .02em; } </style> <script> (function () { var yearEl = document.getElementById("site-year"); if (yearEl) { yearEl.textContent = new Date().getFullYear(); } var el = document.getElementById("site-uptime"); if (!el) { return; } var start = new Date(el.getAttribute("data-start")).getTime(); function pad(n) { return n < 10 ? "0" + n : "" + n; } function tick() { var t = Date.now() - start; if (t < 0) { t = 0; } var d = Math.floor(t / 86400000); var h = Math.floor((t % 86400000) / 3600000); var m = Math.floor((t % 3600000) / 60000); var s = Math.floor((t % 60000) / 1000); el.textContent = d + "天" + pad(h) + "小时" + pad(m) + "分" + pad(s) + "秒"; } tick(); setInterval(tick, 1000); })(); </script> 
     </div>
   
   
